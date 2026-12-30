@@ -944,7 +944,14 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
   #s3 .letter,#s3 .rose-photo,#s3 .scene-inner>.btn{transition:none!important}
 }
 
-</style>
+
+/* Navigation fix: every screen must occupy the same viewport.
+   Page 1/2/3 had been changed to position:relative, pushing later screens
+   down the document while go() always scrolls back to the top. */
+.scene{position:fixed!important;inset:0!important}
+.scene.active{z-index:2!important}
+.scene:not(.active){z-index:0!important}
+\n</style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
