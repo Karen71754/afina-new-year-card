@@ -513,6 +513,45 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
  #s6 p{color:#e8c99f!important}
 }
 
+
+/* Restore the six photographic backgrounds from the previous approved preview.
+   Keep the envelope, gift, letter artwork, animations and controls layered above them. */
+#s1{
+ background-image:linear-gradient(90deg,rgba(8,7,9,.22),rgba(8,7,9,.38)),url("https://images.unsplash.com/photo-1765127585995-153d3b278b1c?auto=format&fit=crop&w=3000&q=90")!important;
+ background-size:cover!important;background-position:center 48%!important;
+}
+#s1 .hero-left{
+ background-image:url("https://images.unsplash.com/photo-1765127585995-153d3b278b1c?auto=format&fit=crop&w=2200&q=90")!important;
+ background-size:cover!important;background-position:center!important;
+}
+#s2{
+ background-image:linear-gradient(180deg,rgba(9,7,10,.32),rgba(9,7,10,.62)),url("https://images.unsplash.com/photo-1741948924635-13a7ddbc6a05?auto=format&fit=crop&w=3000&q=90")!important;
+ background-size:cover!important;background-position:center 55%!important;
+}
+#s3{
+ background-image:linear-gradient(90deg,rgba(12,7,8,.42),rgba(12,7,8,.58)),url("https://images.unsplash.com/photo-1487035092507-28f5c8ba203e?auto=format&fit=crop&w=3000&q=90")!important;
+ background-size:cover!important;background-position:center 48%!important;
+}
+#s4{
+ background-image:linear-gradient(180deg,rgba(10,6,8,.38),rgba(10,6,8,.58)),url("https://images.unsplash.com/photo-1608679142063-efb616b4dd81?auto=format&fit=crop&w=3000&q=90")!important;
+ background-size:cover!important;background-position:center 50%!important;
+}
+#s5{
+ background-image:linear-gradient(90deg,rgba(8,6,8,.12),rgba(8,6,8,.56)),url("https://images.unsplash.com/photo-1764175760874-0a0e363162af?auto=format&fit=crop&w=3000&q=90")!important;
+ background-size:cover!important;background-position:center 55%!important;
+}
+#s6{
+ background-image:linear-gradient(180deg,rgba(7,8,12,.24),rgba(7,8,12,.48)),url("https://images.unsplash.com/photo-1638985787285-46f05ff063f2?auto=format&fit=crop&w=3000&q=90")!important;
+ background-size:cover!important;background-position:center 55%!important;
+}
+.scene{background-repeat:no-repeat!important;background-attachment:scroll!important}
+.scene:before{background:linear-gradient(180deg,rgba(5,5,7,.22),rgba(5,5,7,.10) 42%,rgba(5,5,7,.48))!important}
+@media(max-width:700px){
+ #s1{background-position:58% center!important}
+ #s1 .hero-left{background-position:center 45%!important}
+ #s2,#s3,#s4,#s5,#s6{background-position:center!important}
+}
+
 </style>
 </head>
 <body>
