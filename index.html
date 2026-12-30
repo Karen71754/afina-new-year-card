@@ -1693,9 +1693,6 @@ body>section.scene.active{
       <button class="btn" onclick="go(2)">Открыть открытку</button>
     </div>
   </div>
-  <button class="music-toggle" id="musicToggle" type="button" aria-label="Управление музыкой" title="Музыка"><span>♫</span></button>
-  
-  <p class="music-status" id="musicStatus" aria-live="polite"></p>
 </section>
 <section class="scene envelope-scene" id="s2"><div class="scene-inner"><div class="eyebrow">для тебя с любовью</div><h2>Открываю для тебя… ♡</h2><div class="envelope photo-envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть письмо" onclick="openLetter()"><span class="photo-hint">♡</span></div><p class="hint" id="envHint">Нажми на конверт, чтобы открыть письмо</p></div></section>
 <section class="scene letter-scene" id="s3">
@@ -1733,39 +1730,6 @@ body>section.scene.active{
 <script>
 const snow=document.getElementById('snow');for(let i=0;i<75;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=.25+Math.random()*.7;f.style.width=f.style.height=(2+Math.random()*4)+'px';snow.appendChild(f)}
 function go(n){const scenes=document.querySelectorAll('body>section.scene');scenes.forEach(s=>{s.classList.remove('active');s.setAttribute('aria-hidden','true');s.scrollTop=0;});const next=document.getElementById('s'+n);if(!next)return;next.classList.add('active');next.setAttribute('aria-hidden','false');if(n===3)document.getElementById('letter')?.classList.add('show');window.scrollTo({top:0,left:0,behavior:'instant'});}
-const musicToggle=document.getElementById('musicToggle'),musicStatus=document.getElementById('musicStatus');
-let musicContext=null,musicMaster=null,musicTimer=null,musicStep=0,musicOn=false;
-const musicChords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
-function musicTone(freq,when,duration,volume,type='sine'){
- const osc=musicContext.createOscillator(),gain=musicContext.createGain();
- osc.type=type;osc.frequency.setValueAtTime(freq,when);
- gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.12);
- gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
- osc.connect(gain);gain.connect(musicMaster);osc.start(when);osc.stop(when+duration+.03);
-}
-async function startMusic(){
- const AudioEngine=window.AudioContext||window.webkitAudioContext;
- if(!AudioEngine){musicStatus.textContent='Этот браузер не поддерживает воспроизведение музыки';return;}
- if(!musicContext){musicContext=new AudioEngine();musicMaster=musicContext.createGain();musicMaster.gain.value=.42;musicMaster.connect(musicContext.destination);}
- await musicContext.resume();musicOn=true;musicStep=0;
- const tick=()=>{
-  if(!musicOn||!musicContext)return;
-  const now=musicContext.currentTime+.04,chord=musicChords[Math.floor(musicStep/8)%musicChords.length];
-  if(musicStep%8===0)chord.forEach(n=>musicTone(n/2,now,4.7,.012,'triangle'));
-  const melody=[chord[2]*2,chord[1]*2,chord[0]*2,chord[1]*2,chord[2]*2,chord[1]*2,chord[0]*2,chord[1]*2];
-  musicTone(melody[musicStep%8],now,1.05,.035,'sine');
-  if(musicStep%4===2)musicTone(melody[musicStep%8]*2,now,.72,.012,'sine');
-  musicStep++;
- };
- tick();musicTimer=setInterval(tick,650);
- musicToggle.classList.add('playing');musicToggle.setAttribute('aria-label','Выключить музыку');musicStatus.textContent='Музыка играет';
-}
-function stopMusic(){
- musicOn=false;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
- if(musicContext&&musicContext.state==='running')musicContext.suspend();
- musicToggle.classList.remove('playing');musicToggle.setAttribute('aria-label','Включить музыку');musicStatus.textContent='Музыка выключена';
-}
-musicToggle.addEventListener('click',async()=>{try{if(musicOn)stopMusic();else await startMusic();}catch(e){musicStatus.textContent='Не удалось включить музыку в этом браузере';}});
 function openLetter(){
  const envelope=document.getElementById('envelope');envelope?.classList.add('open');
  
