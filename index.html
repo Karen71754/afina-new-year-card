@@ -325,6 +325,67 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 .final-scene .scene-inner{position:relative;z-index:3}
 @media(max-width:680px){.hero .hero-layout{z-index:2}.photo-envelope,.photo-gift{z-index:2}}
 
+
+/* Full-bleed photographic scenes — reuse the existing artwork, no new images */
+.scene{
+  width:100vw;min-height:100svh;height:100svh;inset:0;
+  padding:clamp(20px,4vw,56px);
+  background-color:#080709!important;
+  background-repeat:no-repeat!important;
+  background-size:200% 300%!important;
+  overflow-x:hidden;overflow-y:auto;
+}
+.scene:before{
+  content:"";position:absolute;inset:0;z-index:1!important;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,5,7,.42),rgba(5,5,7,.16) 42%,rgba(5,5,7,.62))!important;
+}
+.scene-inner,.hero-layout{position:relative;z-index:3}
+#s1{background-image:url('/assets/afina-scenes.webp')!important;background-position:0 0!important}
+#s2{background-image:url('/assets/afina-scenes.webp')!important;background-position:100% 0!important}
+#s3{background-image:url('/assets/afina-scenes.webp')!important;background-position:0 50%!important}
+#s4{background-image:url('/assets/afina-scenes.webp')!important;background-position:100% 50%!important}
+#s5{background-image:url('/assets/afina-scenes.webp')!important;background-position:0 100%!important}
+#s6{background-image:url('/assets/afina-scenes.webp')!important;background-position:100% 100%!important}
+.hero .sky{z-index:0}
+.hero .hero-layout{min-height:calc(100svh - 2 * clamp(20px,4vw,56px));display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);align-items:center;gap:clamp(20px,5vw,80px);width:min(100%,1180px);margin:auto}
+.hero-left{width:100%;height:min(76svh,760px);min-height:0;margin:0;border-radius:0;background:transparent!important;box-shadow:none!important;animation:none!important}
+.hero-copy{align-items:flex-start;text-align:left;padding:30px;max-width:600px;background:rgba(9,7,8,.36);backdrop-filter:blur(3px);border:1px solid rgba(232,197,138,.2)}
+.hero-copy h1,.hero-copy .sub,.hero-copy .from{text-shadow:0 3px 24px #000}
+#s2 .photo-envelope,#s4 .photo-gift{
+ width:min(76vw,520px);height:auto;aspect-ratio:1/1;margin:12px auto 18px;
+ background-image:none!important;background-color:transparent!important;
+ box-shadow:none;border-radius:0;overflow:visible;
+}
+#s2 .photo-envelope .photo-hint,#s4 .photo-gift .photo-hint{display:none}
+#s3 .letter-scene,.letter-scene{background:transparent}
+#s3 .letter{background:rgba(242,229,208,.94);backdrop-filter:blur(3px);box-shadow:0 20px 70px #0009}
+#s3 .letter-roses{display:none}
+#s4 .gift-scene .scene-inner,#s2 .envelope-scene .scene-inner{padding:clamp(20px,4vw,46px);background:rgba(10,7,8,.34);backdrop-filter:blur(2px);max-width:760px;margin:auto}
+#s5 .teddy-scene{background-image:none!important}
+#s5:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,7,.08),rgba(5,5,7,.64))}
+#s5 .teddy-layout{position:relative;z-index:3;width:min(100%,1080px);margin:auto;min-height:75svh}
+#s5 .teddy{max-height:66svh;width:min(42vw,420px)}
+#s5 .teddy-words{padding:clamp(18px,4vw,42px);background:rgba(8,7,9,.38);backdrop-filter:blur(3px)}
+#s6 .final-winter{display:none!important}
+#s6 .scene-inner{padding:clamp(22px,4vw,50px);background:rgba(8,7,9,.28);backdrop-filter:blur(2px)}
+#s6 .final-heart{color:#f4d9c1}
+@media(max-width:700px){
+ .scene{padding:18px 16px}
+ .hero .hero-layout{min-height:calc(100svh - 36px);grid-template-columns:1fr;grid-template-rows:minmax(28svh,38svh) auto;gap:10px;align-content:center}
+ .hero-left{height:38svh;width:100%;max-height:none}
+ .hero-copy{align-items:center;text-align:center;padding:18px 14px;width:100%;margin:auto}
+ .hero-copy h1{font-size:clamp(58px,15vw,82px)}
+ .hero-copy .sub{font-size:clamp(28px,8vw,40px)}
+ #s2 .photo-envelope,#s4 .photo-gift{width:min(78vw,390px)}
+ #s3 .letter{grid-template-columns:1fr;padding:24px 22px}
+ #s3 .letter-roses{display:none}
+ #s5 .teddy-layout{grid-template-columns:1fr;gap:12px;padding:12px 0}
+ #s5 .teddy{width:min(70vw,300px);max-height:38svh}
+ #s5 .teddy-words{gap:10px;padding:16px 12px}
+ #s6 .scene-inner{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.scene{animation:none!important}}
+
 </style>
 </head>
 <body>
