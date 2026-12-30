@@ -1397,6 +1397,118 @@ body>section.scene.active{
   #s5 .teddy{max-height:58vh!important}
 }
 
+
+
+/* Mobile composition corrections — envelope, roses, gift and clean text layers */
+@media(max-width:700px){
+  /* Screen 2: center the complete envelope composition in the visible viewport. */
+  #s2 .scene-inner{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    min-height:0!important;max-height:none!important;margin:0!important;
+    padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 22px)!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:clamp(12px,2.1svh,20px)!important;
+  }
+  #s2 .scene-inner .eyebrow{margin:0!important;flex:0 0 auto!important}
+  #s2 .scene-inner h2{
+    width:100%!important;max-width:520px!important;margin:0!important;
+    font-size:clamp(31px,8.2vw,42px)!important;line-height:1.04!important;
+    flex:0 0 auto!important;
+  }
+  #s2 .photo-envelope{
+    display:block!important;position:relative!important;flex:0 0 auto!important;
+    width:min(88vw,410px)!important;height:clamp(175px,27svh,225px)!important;
+    max-height:27svh!important;margin:2px auto!important;
+    transform:none!important;visibility:visible!important;opacity:1!important;
+  }
+  #s2 .hint{flex:0 0 auto!important;margin:0!important;max-width:90%!important}
+
+  /* Screen 3: show the entire rose photograph and lift the dark overlay. */
+  #s3:after{
+    background:linear-gradient(90deg,rgba(13,6,8,.10),rgba(13,6,8,.24))!important;
+  }
+  #s3 .scene-inner{
+    position:relative!important;width:100%!important;height:100%!important;
+    padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 8px)!important;
+    justify-content:center!important;gap:clamp(7px,1.1svh,11px)!important;
+  }
+  #s3 .letter{
+    width:min(100%,560px)!important;height:min(72svh,640px)!important;
+    max-height:72svh!important;min-height:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:clamp(145px,23svh,190px) minmax(0,1fr)!important;
+    overflow:hidden!important;
+  }
+  #s3 .letter-roses{
+    display:block!important;width:100%!important;height:100%!important;
+    min-height:0!important;overflow:hidden!important;
+  }
+  #s3 .rose-photo{
+    display:block!important;width:100%!important;height:100%!important;
+    min-height:0!important;background-size:cover!important;background-position:center 43%!important;
+  }
+  #s3 .letter-copy{
+    min-height:0!important;overflow:auto!important;
+    padding:12px 18px 14px!important;
+  }
+  #s3 .letter-copy h2{font-size:clamp(35px,9vw,46px)!important;margin:0 0 5px!important}
+  #s3 #letterText{font-size:clamp(13px,3.55vw,16px)!important;line-height:1.3!important}
+  #s3 #letterText p{margin:0 0 5px!important}
+  #s3 #letterText .letter-greeting{font-size:clamp(15px,4vw,18px)!important}
+  #s3 #letterText .signature{font-size:15px!important;margin-top:5px!important}
+  #s3 .scene-inner>.btn{min-height:40px!important;padding:9px 24px!important}
+
+  /* Screen 4: keep heading, gift and action in separate vertical zones. */
+  #s4 .scene-inner{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 18px)!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:clamp(12px,2.2svh,20px)!important;
+  }
+  #s4 .scene-inner .eyebrow{margin:0!important}
+  #s4 .scene-inner h2{
+    position:relative!important;z-index:5!important;width:100%!important;
+    max-width:500px!important;margin:0!important;
+    font-size:clamp(33px,8.8vw,45px)!important;line-height:1.04!important;
+  }
+  #s4 .photo-gift{
+    position:relative!important;z-index:1!important;flex:0 0 auto!important;
+    width:clamp(205px,61vw,270px)!important;height:clamp(155px,24svh,195px)!important;
+    max-height:24svh!important;margin:6px auto 2px!important;
+    transform:none!important;filter:drop-shadow(0 10px 12px rgba(0,0,0,.38))!important;
+    -webkit-filter:drop-shadow(0 10px 12px rgba(0,0,0,.38))!important;
+  }
+  #s4 .gift-base,#s4 .gift-lid,#s4 .ribbon-v,#s4 .ribbon-h,#s4 .bow{filter:none!important}
+  #s4 .bow{z-index:6!important}
+  #s4 #giftBtn{position:relative!important;z-index:7!important;flex:0 0 auto!important;margin:0!important}
+
+  /* Screen 5: remove the artificial glass panel and make the copy direct and clear. */
+  #s5 .teddy-words{
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    padding:4px 8px!important;
+  }
+  #s5 .teddy-words h2{font-size:clamp(37px,9.5vw,49px)!important;line-height:1.02!important}
+  #s5 .teddy-note{font-size:clamp(17px,4.35vw,20px)!important;line-height:1.38!important}
+  #s5 .teddy-love{font-size:clamp(27px,7vw,34px)!important}
+
+  /* Screen 6: no translucent card or blur over the actual winter photograph. */
+  #s6 .scene-inner{
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+}
+@media(min-width:701px){
+  #s5 .teddy-words{
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  #s6 .scene-inner{
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1437,7 +1549,7 @@ body>section.scene.active{
   </div>
 </section>
 <section class="scene gift-scene" id="s4"><div class="scene-inner"><div class="eyebrow">ещё один сюрприз</div><h2>А теперь для тебя<br>ещё один подарок… ♡</h2><div class="gift photo-gift" id="gift" role="button" tabindex="0" aria-label="Открыть подарок" onclick="openGift()"><span class="photo-hint">♡</span></div><button class="btn" id="giftBtn" onclick="openGift()">Получить подарок ♡</button></div></section>
-<section class="scene teddy-scene" id="s5"><div class="scene-inner"><div class="teddy-layout"><img class="teddy" src="assets/afina_teddy.jpeg" alt="Плюшевый мишка — подарок для Афины" onerror="this.style.display='none';document.getElementById('teddyMissing').classList.remove('hidden')"><div class="teddy-words"><h2>Этот мишка<br>теперь твой ♡</h2><p id="teddyMissing" class="hint hidden">Здесь появится твой настоящий мишка</p><p class="teddy-note">Пусть он напоминает тебе обо мне и согревает, даже когда меня нет рядом.</p><p class="teddy-love">Я люблю тебя, Афина! ♡</p><button class="btn" onclick="go(6)">Продолжить</button></div></div></div></section>
+<section class="scene teddy-scene" id="s5"><div class="scene-inner"><div class="teddy-layout"><img class="teddy" src="assets/afina_teddy.jpeg" alt="Плюшевый мишка — подарок для Афины" onerror="this.style.display='none';document.getElementById('teddyMissing').classList.remove('hidden')"><div class="teddy-words"><h2>Этот мишка<br>теперь твой ♡</h2><p id="teddyMissing" class="hint hidden">Здесь появится твой настоящий мишка</p><p class="teddy-note">Когда будешь обнимать его, вспоминай: я рядом, даже если сейчас далеко.</p><p class="teddy-love">Я люблю тебя, Афина! ♡</p><button class="btn" onclick="go(6)">Продолжить</button></div></div></div></section>
 <section class="scene final-scene" id="s6">
   <div class="final-winter photo-final" aria-hidden="true"></div>
   <div class="scene-inner">
