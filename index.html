@@ -1638,6 +1638,46 @@ body>section.scene.active{
 #s3 .rose-photo{
  background-image:url("https://images.unsplash.com/photo-1487035092507-28f5c8ba203e?auto=format&fit=crop&w=1800&q=88")!important;
 }
+
+/* Final fix: keep the gift below its caption and remove the muddy lower-edge shading. */
+#s4 .scene-inner{gap:clamp(12px,2.4vh,24px)!important}
+#s4 .scene-inner h2{position:relative!important;z-index:8!important;margin-bottom:4px!important}
+#s4 .photo-gift{
+  z-index:3!important;margin:20px auto 0!important;
+  transform:translateY(17px)!important;
+  background:
+    linear-gradient(90deg,transparent 41%,#74401f 42%,#f5d99b 48%,#e7bd70 53%,#74401f 58%,transparent 59%),
+    linear-gradient(180deg,transparent 43%,#74401f 44%,#f6dda5 49%,#d9ae65 55%,transparent 56%),
+    linear-gradient(145deg,#c52d48 0%,#9a1d36 48%,#741329 100%)!important;
+  box-shadow:0 25px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,235,202,.42)!important;
+  filter:none!important;
+}
+#s4 .photo-gift:after{
+  filter:none!important;
+  background:
+    linear-gradient(90deg,transparent 42%,#f9e0a7 47%,#f9e0a7 52%,#b27c3e 56%,transparent 60%),
+    linear-gradient(180deg,transparent 43%,#f9e0a7 47%,#f3d18b 52%,#a87538 57%,transparent 61%)!important;
+}
+#s4 .photo-gift.open{transform:translateY(20px) scale(1.025)!important;filter:none!important}
+#s4 #giftBtn{margin-top:14px!important;transform:translateY(14px)!important}
+@media(max-width:700px){
+ #s4 .scene-inner{gap:clamp(12px,2vh,17px)!important;padding:12px 14px calc(env(safe-area-inset-bottom) + 18px)!important}
+ #s4 .scene-inner h2{margin-bottom:4px!important}
+ #s4 .photo-gift{margin:12px auto 0!important;transform:translateY(15px)!important}
+ #s4 .photo-gift.open{transform:translateY(17px) scale(1.02)!important}
+ #s4 #giftBtn{margin-top:10px!important;transform:translateY(12px)!important}
+}
+/* Mobile browsers get smaller, explicit JPEG backgrounds instead of oversized auto-format images. */
+@media(max-width:700px){
+ #s1{background-image:linear-gradient(90deg,rgba(8,6,7,.08),rgba(8,6,7,.58)),linear-gradient(0deg,rgba(5,4,5,.42),transparent 42%),url("https://images.unsplash.com/photo-1765127585995-153d3b278b1c?fit=crop&w=1000&q=78&fm=jpg")!important}
+ #s2{background-image:linear-gradient(180deg,rgba(9,7,10,.32),rgba(9,7,10,.62)),url("https://images.unsplash.com/photo-1741948924635-13a7ddbc6a05?fit=crop&w=1000&q=78&fm=jpg")!important}
+ #s3{background-image:linear-gradient(90deg,rgba(12,7,8,.28),rgba(12,7,8,.42)),url("https://images.unsplash.com/photo-1487035092507-28f5c8ba203e?fit=crop&w=1000&q=78&fm=jpg")!important}
+ #s4{background-image:linear-gradient(180deg,rgba(10,6,8,.34),rgba(10,6,8,.52)),url("https://images.unsplash.com/photo-1608679142063-efb616b4dd81?fit=crop&w=1000&q=78&fm=jpg")!important}
+ #s5{background-image:linear-gradient(90deg,rgba(8,6,8,.12),rgba(8,6,8,.48)),url("https://images.unsplash.com/photo-1764175760874-0a0e363162af?fit=crop&w=1000&q=78&fm=jpg")!important}
+ #s6{background-image:linear-gradient(180deg,rgba(7,8,12,.20),rgba(7,8,12,.42)),url("https://images.unsplash.com/photo-1638985787285-46f05ff063f2?fit=crop&w=1000&q=78&fm=jpg")!important}
+ #s1,#s2,#s3,#s4,#s5,#s6{background-size:cover!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
+}
+
 </style>
 </head>
 <body>
