@@ -233,9 +233,9 @@ html,body{background:#070608;color:#f5e8d6}
 .hero-copy h1{font:clamp(66px,8.5vw,112px)/.92 Parisienne,cursive;margin:0;color:#ffe4c1;text-shadow:0 0 24px #f4b76b88,0 4px 24px #000}
 .hero-copy .sub{font:clamp(31px,4vw,48px)/1.08 'Cormorant Garamond',serif;color:#f1d8b8;margin:0}
 .hero-copy .from{font:italic 21px 'Cormorant Garamond',serif;margin:0 0 10px}
-.music-toggle{position:absolute;z-index:5;right:max(22px,env(safe-area-inset-right));top:max(22px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;border:1px solid #d9b47b;background:#1a0c0dc9;color:#f5d8aa;font-size:23px;cursor:pointer;box-shadow:0 0 18px #d49a4b33;transition:.25s}
-.music-toggle:hover,.music-toggle.playing{background:#762033;box-shadow:0 0 24px #edb56b88}
-.music-status{position:absolute;right:22px;top:76px;z-index:5;color:#f1d8b8;font:12px 'Cormorant Garamond',serif}
+
+
+
 .letter-scene{background:radial-gradient(ellipse at 30% 60%,#4a1b1d,#12090b 65%,#060506)}
 .letter{grid-template-columns:minmax(210px,.88fr) minmax(0,1.12fr);max-width:1040px;gap:clamp(22px,4vw,58px);min-height:500px}
 .letter-roses{display:block;width:100%;max-width:360px;filter:drop-shadow(0 12px 12px #50111b66);transform:none}
@@ -273,7 +273,7 @@ html,body{background:#070608;color:#f5e8d6}
  .hero-copy h1{font-size:clamp(62px,17vw,88px)}
  .hero-copy .sub{font-size:clamp(31px,9vw,42px)}
  .hero-copy .from{font-size:19px}
- .music-toggle{width:43px;height:43px}
+
  .letter{grid-template-columns:1fr;gap:12px;padding:27px 25px}
  .letter-roses{max-width:220px;margin:-6px auto 0}
  .letter-copy{padding:0}
@@ -282,7 +282,7 @@ html,body{background:#070608;color:#f5e8d6}
  .final-cabin{bottom:23%;transform:translateX(-50%) scale(.78)}
  .final-snow-heart{bottom:7%}
 }
-@media(prefers-reduced-motion:reduce){.music-toggle{transition:none}}
+
 
 
 /* Cinematic real-time 3D environments */
@@ -667,17 +667,9 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
   border-color:#f0d5a5!important;transform:translateY(-3px)!important;
   box-shadow:0 14px 34px rgba(0,0,0,.32),0 0 22px rgba(218,171,111,.16)!important;
 }
-#s1 .music-toggle{
-  width:48px!important;height:48px!important;right:max(28px,env(safe-area-inset-right))!important;
-  top:max(26px,env(safe-area-inset-top))!important;
-  border:1px solid rgba(222,190,143,.68)!important;
-  background:rgba(20,14,15,.78)!important;color:#f1d8b7!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;backdrop-filter:blur(8px);
-}
-#s1 .music-toggle:hover,#s1 .music-toggle.playing{
-  background:#762b38!important;border-color:#e6c18b!important;box-shadow:0 0 18px rgba(218,171,111,.2)!important;
-}
-#s1 .music-status{right:28px!important;top:82px!important;color:#e5d1b5!important}
+
+
+
 #s1 .sky .moon{opacity:.3;right:8%;top:13%;width:72px;height:72px;box-shadow:0 0 55px rgba(232,217,174,.22)}
 #s1 .snow{z-index:2}
 @media(max-width:700px){
@@ -706,8 +698,8 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
   #s1 .hero-copy .sub{font-size:clamp(31px,8.5vw,43px)!important}
   #s1 .hero-copy .from{font-size:19px!important;margin-bottom:2px!important}
   #s1 .hero-copy .btn{align-self:center!important;min-height:51px!important;padding:14px 28px!important;font-size:15px!important}
-  #s1 .music-toggle{width:42px!important;height:42px!important;right:20px!important;top:20px!important}
-  #s1 .music-status{right:20px!important;top:68px!important;font-size:11px!important}
+
+
 }
 @media(max-height:720px) and (min-width:701px){
   #s1 .hero-left{height:72svh!important;min-height:0!important}
@@ -752,7 +744,7 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 #s1 .hero-copy .sub{color:#f0d2a7!important;text-shadow:0 3px 20px #000b!important}
 #s1 .hero-copy .from{color:#f6e5d2!important;text-shadow:0 2px 14px #000b!important}
 #s1 .hero-copy .btn{align-self:flex-end!important}
-#s1 .music-toggle{z-index:5!important}
+
 @media(max-width:700px){
   #s1{
     min-height:100svh!important;padding:18px!important;
@@ -777,7 +769,7 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
   #s1 .hero-copy .sub{font-size:clamp(34px,9vw,46px)!important}
   #s1 .hero-copy .from{font-size:20px!important}
   #s1 .hero-copy .btn{align-self:center!important}
-  #s1 .music-toggle{right:18px!important;top:18px!important}
+
 }
 
 
@@ -1682,11 +1674,6 @@ body>section.scene.active{
 </head>
 <body>
 <div class="snow" id="snow"></div>
-
-<audio id="afinaMusic" preload="auto" autoplay loop playsinline>
-  <source src="https://cdn.pixabay.com/download/audio/2024/12/14/audio_3f6ac64615.mp3?filename=luis_humanoide-jingle-bells-emotional-piano-version-276596.mp3&turnstile-response=1.MJ02SDPcGfT0RZM70F7AQuYms5CRI2QDwFRGLUCjw6UBOuCuN35B3_7YbiEyOYn_y5DktWvLZaUCdyW-I24H_8Z5o9T96Mx0AlG3Vf_6Mou0c_IsjuJ8lKE-a_ze6MgpKiLHONUdH17ahLbGeVvD8D9J6KiA1Ax-pKtHx4_l1n-SwwpjbDEWf3rUPU-Z7i3CJvKZo9NTE392XEQkLkB3O7mb5yxlYKSxuCmzBHnKMx5jFzJKGvShjD3RjeDdGfjMyGcy6hHF7iX2DYM7gw13E5Gamg5P0p-rBBSyWrLtGybebP49yKWbHGDs8YUt2KiEgvhjCJncpISO3LTnuKEBBKtiQ8ZIvUphakN3av_o3sxoM8pkIOPmiD3s1-UsT-CmAhJVEtuQbfgbAbysUD03uBHxLTd-IUo2nd7ErvwtK3d825dLWuLlB0kxZ1wBDOEgsAyUd7Qbsz23cOjRdwEdCi4XIVLAVLjP3Dnm6HFLW1o6h6yLGTQOkjJEueEjxhfN1TtxUDtO9HkRWQPbO6iVw1P45NrC3a8NgmiCrYr0k8R7KXmtTL-Csldk21DM4mFGamX6Zp7wSHst8LntK3BiuFbENxKXmH_gCJ4WecTawBVFy-HxAaSjCygpJ5Xr3cGaFl1IR2W7DRNv6Z8EofM50Oe3EPy52dwptBUi-kK_6sFgUDzQ4XUUHm6HquGJJRxFPolgMr8nymm843AwCkNMZQ.1T2vOm2t1desojRS2b6n1g.28462f58241ef8c4284877d3d1cb0dde56cfa26242ddf24a77eca3dc203b8c9e&remote_template=1" type="audio/mpeg">
-</audio>
-
 <section class="scene hero active" id="s1">
   <div class="sky"><div class="moon"></div></div>
   <div class="hero-layout">
@@ -1746,30 +1733,6 @@ function openGift(){
  setTimeout(()=>go(5),950);
 }
 
-
-/* Automatic background music. Browsers may defer audible autoplay until the first user gesture. */
-(function(){
- const audio=document.getElementById('afinaMusic');
- if(!audio)return;
- audio.volume=0.42;
- audio.loop=true;
- let started=false;
- const start=()=>{
-  if(started)return;
-  audio.volume=0.42;
-  const p=audio.play();
-  if(p&&typeof p.then==='function'){
-   p.then(()=>{started=true;}).catch(()=>{});
-  }else{started=true;}
- };
- start();
- ['pointerdown','touchstart','keydown','click'].forEach(type=>{
-  window.addEventListener(type,start,{once:true,passive:true,capture:true});
- });
- document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&!started)start();
- });
-})();
 
 </script>
 
