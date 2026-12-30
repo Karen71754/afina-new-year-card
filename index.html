@@ -7,7 +7,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap');
 :root{--ink:#17232b;--cream:#f7efdf;--wine:#741f31;--gold:#d8b879;--muted:#e7ddca}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Manrope, sans-serif;color:#fff;background:#101b25}body{overflow-x:hidden}.scene{position:fixed;inset:0;display:grid;place-items:center;padding:24px 18px;opacity:0;visibility:hidden;transform:translateY(12px) scale(.99);transition:opacity .8s ease,transform .8s ease,visibility .8s;overflow:auto}.scene.active{opacity:1;visibility:visible;transform:none}.scene-inner{width:min(100%,760px);text-align:center;position:relative;z-index:2}.eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#e5c98d;margin-bottom:18px}.hero{background:radial-gradient(ellipse at 50% 70%,#25404a 0,#172c38 38%,#0b1720 100%)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,20,.05),rgba(5,13,20,.52)),radial-gradient(ellipse at 50% 100%,rgba(216,184,121,.15),transparent 55%)}.sky{position:absolute;inset:0;overflow:hidden;isolation:isolate}.forest3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,13,20,.4));pointer-events:none;z-index:1}.moon{z-index:2}.moon{position:absolute;width:90px;height:90px;border-radius:50%;background:#f1e7cb;right:13%;top:10%;box-shadow:0 0 70px #e8d9ae55}.mountain{display:none;position:absolute;bottom:0;width:100%;height:44%;background:linear-gradient(145deg,#132b34,#0b171e);clip-path:polygon(0 42%,14% 12%,25% 44%,42% 0,58% 48%,73% 10%,87% 45%,100% 20%,100% 100%,0 100%)}.cabin{display:none;position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:170px;height:112px;background:#4b3329;border:4px solid #392821;box-shadow:0 0 55px #e3a65b66}.cabin:before{content:"";position:absolute;left:-15px;top:-43px;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:50px solid #28343a}.cabin:after{content:"";position:absolute;left:65px;top:39px;width:38px;height:45px;background:#f6c875;box-shadow:0 0 28px #f4c56b}.tree{display:none;position:absolute;bottom:11%;font-size:clamp(100px,19vw,180px);filter:drop-shadow(0 0 20px #d8b87933)}.tree.left{left:5%}.tree.right{right:5%;font-size:clamp(80px,15vw,140px)}h1,h2,p{margin-top:0}.hero h1{font:clamp(58px,12vw,100px)/.95 Parisienne,cursive;color:#f8edda;margin:0 0 12px;text-shadow:0 4px 35px #d9b87955}.hero .sub{font:clamp(25px,5vw,39px) 'Cormorant Garamond',serif;color:#e8c98c;margin:0 0 15px}.from{font:italic 18px 'Cormorant Garamond',serif;color:#e8e0d1;margin-bottom:32px}.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(35px,110vh,0)}}.btn{border:1px solid #d9bd82;background:linear-gradient(135deg,#873047,#5d1b2b);color:#fff;padding:15px 27px;border-radius:999px;font:600 12px Manrope;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 30px #0003;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px #0005}.btn:focus-visible{outline:3px solid #f1d89d;outline-offset:4px}.envelope-scene{background:radial-gradient(ellipse,#34434a,#17242c 68%,#101820)}.envelope{width:min(84vw,440px);height:270px;position:relative;margin:20px auto 28px;cursor:pointer;perspective:900px;filter:drop-shadow(0 22px 35px #0006)}.env-back{position:absolute;inset:0;background:#eadcc4;border-radius:8px}.env-front{position:absolute;inset:0;background:#f3e8d4;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}.env-flap{position:absolute;inset:0;background:#e2d0b4;clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform 1s;z-index:3}.seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:#8c2639;color:#f8dfc0;display:grid;place-items:center;font-size:27px;box-shadow:0 3px 12px #4c1a25aa;transition:opacity .4s}.envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}.letter{max-width:620px;margin:0 auto;background:#f5ecd9;color:#342b27;padding:clamp(24px,6vw,48px);text-align:left;box-shadow:0 18px 60px #0005;position:relative;transform:translateY(35px);opacity:0;transition:1s;border:1px solid #d8c6a6}.letter.show{transform:none;opacity:1}.letter:before{content:"";position:absolute;inset:9px;border:1px solid #d8c4a0;pointer-events:none}.letter h2{font:clamp(30px,6vw,42px) Parisienne,cursive;color:#812b3c;margin:0 0 16px}.letter p{font:clamp(17px,3vw,20px)/1.65 'Cormorant Garamond',serif;margin:0 0 13px}.signature{margin-top:22px!important;font:500 14px Manrope,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#7a3540}.rose{position:absolute;color:#9a3343;font-size:30px;opacity:.8}.rose.one{right:17px;top:12px}.rose.two{left:16px;bottom:12px}.gift-scene{background:radial-gradient(ellipse at center,#3b2b30,#171a22 70%)}.gift{width:190px;height:150px;margin:32px auto 25px;position:relative;cursor:pointer;transition:transform .7s}.gift-base{position:absolute;bottom:0;left:0;width:190px;height:115px;background:#7d2034;border:2px solid #d6b46f;border-radius:5px}.gift-lid{position:absolute;top:5px;left:-10px;width:210px;height:35px;background:#942d43;border:2px solid #e1c17d;border-radius:5px;z-index:2;transition:transform .8s}.ribbon-v{position:absolute;left:82px;top:0;width:26px;height:150px;background:#d9b66f;z-index:3}.ribbon-h{position:absolute;top:51px;left:0;width:190px;height:23px;background:#d9b66f;z-index:2}.bow{position:absolute;top:-20px;left:70px;font-size:52px;color:#e4c47d;z-index:4}.gift.open .gift-lid{transform:translate(24px,-75px) rotate(12deg)}.gift.open{transform:translateY(8px)}.gift-copy{max-width:540px;margin:0 auto;color:#f3e8d9;font:clamp(18px,3.8vw,23px)/1.55 'Cormorant Garamond',serif}.teddy{display:block;width:min(70vw,300px);max-height:300px;object-fit:contain;margin:16px auto;border-radius:14px}.teddy-note{font:clamp(17px,3.5vw,22px)/1.55 'Cormorant Garamond',serif;color:#f5e9d8;max-width:560px;margin:0 auto}.final-scene{background:radial-gradient(ellipse at center,#41242d,#171821 68%)}.heart{font-size:clamp(90px,18vw,150px);color:#a7354a;animation:heartbeat 1.5s ease-in-out infinite;filter:drop-shadow(0 0 28px #c34d5d77)}@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}.final-scene h2{font:clamp(38px,8vw,65px) Parisienne,cursive;color:#f5dfc2;margin:8px 0}.final-scene p{font:clamp(19px,4vw,25px)/1.55 'Cormorant Garamond',serif;color:#f1e6d9}.hidden{display:none!important}.hint{font-size:11px;letter-spacing:.12em;color:#d9c6a4;margin-top:12px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Manrope, sans-serif;color:#fff;background:#101b25}body{overflow-x:hidden}.scene{position:fixed;inset:0;display:grid;place-items:center;padding:24px 18px;opacity:0;visibility:hidden;transform:translateY(12px) scale(.99);transition:opacity .8s ease,transform .8s ease,visibility .8s;overflow:auto}.scene.active{opacity:1;visibility:visible;transform:none}.scene-inner{width:min(100%,760px);text-align:center;position:relative;z-index:2}.eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#e5c98d;margin-bottom:18px}.hero{background:radial-gradient(ellipse at 50% 70%,#25404a 0,#172c38 38%,#0b1720 100%)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,20,.05),rgba(5,13,20,.52)),radial-gradient(ellipse at 50% 100%,rgba(216,184,121,.15),transparent 55%)}.sky{position:absolute;inset:0;overflow:hidden;isolation:isolate}.forest3d{display:none!important}.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,13,20,.4));pointer-events:none;z-index:1}.moon{z-index:2}.moon{position:absolute;width:90px;height:90px;border-radius:50%;background:#f1e7cb;right:13%;top:10%;box-shadow:0 0 70px #e8d9ae55}.mountain{display:none;position:absolute;bottom:0;width:100%;height:44%;background:linear-gradient(145deg,#132b34,#0b171e);clip-path:polygon(0 42%,14% 12%,25% 44%,42% 0,58% 48%,73% 10%,87% 45%,100% 20%,100% 100%,0 100%)}.cabin{display:none;position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:170px;height:112px;background:#4b3329;border:4px solid #392821;box-shadow:0 0 55px #e3a65b66}.cabin:before{content:"";position:absolute;left:-15px;top:-43px;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:50px solid #28343a}.cabin:after{content:"";position:absolute;left:65px;top:39px;width:38px;height:45px;background:#f6c875;box-shadow:0 0 28px #f4c56b}.tree{display:none;position:absolute;bottom:11%;font-size:clamp(100px,19vw,180px);filter:drop-shadow(0 0 20px #d8b87933)}.tree.left{left:5%}.tree.right{right:5%;font-size:clamp(80px,15vw,140px)}h1,h2,p{margin-top:0}.hero h1{font:clamp(58px,12vw,100px)/.95 Parisienne,cursive;color:#f8edda;margin:0 0 12px;text-shadow:0 4px 35px #d9b87955}.hero .sub{font:clamp(25px,5vw,39px) 'Cormorant Garamond',serif;color:#e8c98c;margin:0 0 15px}.from{font:italic 18px 'Cormorant Garamond',serif;color:#e8e0d1;margin-bottom:32px}.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(35px,110vh,0)}}.btn{border:1px solid #d9bd82;background:linear-gradient(135deg,#873047,#5d1b2b);color:#fff;padding:15px 27px;border-radius:999px;font:600 12px Manrope;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 30px #0003;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px #0005}.btn:focus-visible{outline:3px solid #f1d89d;outline-offset:4px}.envelope-scene{background:radial-gradient(ellipse,#34434a,#17242c 68%,#101820)}.envelope{width:min(84vw,440px);height:270px;position:relative;margin:20px auto 28px;cursor:pointer;perspective:900px;filter:drop-shadow(0 22px 35px #0006)}.env-back{position:absolute;inset:0;background:#eadcc4;border-radius:8px}.env-front{position:absolute;inset:0;background:#f3e8d4;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}.env-flap{position:absolute;inset:0;background:#e2d0b4;clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform 1s;z-index:3}.seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:#8c2639;color:#f8dfc0;display:grid;place-items:center;font-size:27px;box-shadow:0 3px 12px #4c1a25aa;transition:opacity .4s}.envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}.letter{max-width:620px;margin:0 auto;background:#f5ecd9;color:#342b27;padding:clamp(24px,6vw,48px);text-align:left;box-shadow:0 18px 60px #0005;position:relative;transform:translateY(35px);opacity:0;transition:1s;border:1px solid #d8c6a6}.letter.show{transform:none;opacity:1}.letter:before{content:"";position:absolute;inset:9px;border:1px solid #d8c4a0;pointer-events:none}.letter h2{font:clamp(30px,6vw,42px) Parisienne,cursive;color:#812b3c;margin:0 0 16px}.letter p{font:clamp(17px,3vw,20px)/1.65 'Cormorant Garamond',serif;margin:0 0 13px}.signature{margin-top:22px!important;font:500 14px Manrope,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#7a3540}.rose{position:absolute;color:#9a3343;font-size:30px;opacity:.8}.rose.one{right:17px;top:12px}.rose.two{left:16px;bottom:12px}.gift-scene{background:radial-gradient(ellipse at center,#3b2b30,#171a22 70%)}.gift{width:190px;height:150px;margin:32px auto 25px;position:relative;cursor:pointer;transition:transform .7s}.gift-base{position:absolute;bottom:0;left:0;width:190px;height:115px;background:#7d2034;border:2px solid #d6b46f;border-radius:5px}.gift-lid{position:absolute;top:5px;left:-10px;width:210px;height:35px;background:#942d43;border:2px solid #e1c17d;border-radius:5px;z-index:2;transition:transform .8s}.ribbon-v{position:absolute;left:82px;top:0;width:26px;height:150px;background:#d9b66f;z-index:3}.ribbon-h{position:absolute;top:51px;left:0;width:190px;height:23px;background:#d9b66f;z-index:2}.bow{position:absolute;top:-20px;left:70px;font-size:52px;color:#e4c47d;z-index:4}.gift.open .gift-lid{transform:translate(24px,-75px) rotate(12deg)}.gift.open{transform:translateY(8px)}.gift-copy{max-width:540px;margin:0 auto;color:#f3e8d9;font:clamp(18px,3.8vw,23px)/1.55 'Cormorant Garamond',serif}.teddy{display:block;width:min(70vw,300px);max-height:300px;object-fit:contain;margin:16px auto;border-radius:14px}.teddy-note{font:clamp(17px,3.5vw,22px)/1.55 'Cormorant Garamond',serif;color:#f5e9d8;max-width:560px;margin:0 auto}.final-scene{background:radial-gradient(ellipse at center,#41242d,#171821 68%)}.heart{font-size:clamp(90px,18vw,150px);color:#a7354a;animation:heartbeat 1.5s ease-in-out infinite;filter:drop-shadow(0 0 28px #c34d5d77)}@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}.final-scene h2{font:clamp(38px,8vw,65px) Parisienne,cursive;color:#f5dfc2;margin:8px 0}.final-scene p{font:clamp(19px,4vw,25px)/1.55 'Cormorant Garamond',serif;color:#f1e6d9}.hidden{display:none!important}.hint{font-size:11px;letter-spacing:.12em;color:#d9c6a4;margin-top:12px}
 @media(max-width:600px){.scene{padding:22px 17px}.tree.left{left:-8%;bottom:14%}.tree.right{right:-8%;bottom:14%}.cabin{bottom:15%;transform:translateX(-50%) scale(.8)}.hero .scene-inner{margin-top:-12vh}.moon{width:60px;height:60px}.envelope{height:220px;width:min(88vw,390px)}.letter{padding:27px 24px}.letter p{line-height:1.5}.rose{font-size:23px}.gift{transform:scale(.88);margin:18px auto}.gift.open{transform:scale(.88) translateY(8px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -276,12 +276,46 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 }
 @media(prefers-reduced-motion:reduce){.cinema3d{opacity:.95}}
 
+
+/* Photographic postcard scenes: static high-quality generated artwork, no WebGL/3D */
+.hero-left{min-height:0;height:min(70vh,680px);border-radius:18px;overflow:hidden;background-image:url('assets/afina-scenes.webp');background-repeat:no-repeat;background-size:200% 300%;background-position:0 0;box-shadow:0 24px 80px #0009,inset 0 0 0 1px #e8c58a33}
+.hero-left:before,.hero-left:after{content:none!important}
+.hero-left .tree-star,.hero-left .hero-gifts{display:none!important}
+.hero-left{animation:photo-breathe 24s ease-in-out infinite alternate}
+.photo-envelope{width:min(86vw,540px);height:auto;aspect-ratio:1/1;margin:20px auto 28px;background-image:url('assets/afina-scenes.webp');background-size:200% 300%;background-position:100% 0;border-radius:16px;box-shadow:0 24px 70px #0009;filter:none;overflow:hidden;transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .75s}
+.photo-envelope .photo-hint,.photo-gift .photo-hint{position:absolute;inset:auto 0 8%;text-align:center;color:#fff0d6;font:clamp(30px,5vw,54px) Parisienne,cursive;text-shadow:0 2px 16px #2b0d12}
+.photo-envelope.open{transform:scale(1.035) rotate(-1deg);filter:brightness(1.12)}
+.photo-envelope .env-back,.photo-envelope .env-front,.photo-envelope .env-flap,.photo-envelope .seal,.photo-envelope .env-ribbon{display:none!important}
+.letter-roses{width:100%;max-width:400px;filter:drop-shadow(0 18px 26px #260b0c88);border-radius:12px;overflow:hidden}
+.rose-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:0 50%;border-radius:12px;animation:photo-breathe 28s ease-in-out infinite alternate}
+.photo-gift{width:min(76vw,430px);height:auto;aspect-ratio:1/1;margin:12px auto 20px;background-image:url('assets/afina-scenes.webp');background-size:200% 300%;background-position:100% 50%;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #0009;filter:none;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
+.photo-gift .gift-base,.photo-gift .gift-lid,.photo-gift .ribbon-v,.photo-gift .ribbon-h,.photo-gift .bow,.photo-gift .gift-heart{display:none!important}
+.photo-gift.open{transform:translateY(-8px) scale(1.035);filter:brightness(1.12)}
+.teddy-scene{background-image:url('assets/afina-scenes.webp');background-size:200% 300%;background-position:0 100%;background-repeat:no-repeat}
+.final-winter.photo-final{position:absolute;inset:0;z-index:0;background-image:url('assets/afina-scenes.webp');background-size:200% 300%;background-position:100% 100%;background-repeat:no-repeat;transform:scale(1.015);animation:photo-breathe 30s ease-in-out infinite alternate}
+.final-winter.photo-final:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,9,.35),rgba(8,7,9,.08) 45%,rgba(8,7,9,.38))}
+.final-scene .scene-inner{backdrop-filter:blur(1px)}
+.scene{transition:opacity .8s cubic-bezier(.22,.7,.2,1),transform .8s cubic-bezier(.22,.7,.2,1),visibility .8s}
+.scene.active{animation:scene-arrive .9s cubic-bezier(.2,.75,.2,1) both}
+@keyframes scene-arrive{from{filter:brightness(.7)}to{filter:brightness(1)}}
+@keyframes photo-breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
+@media(max-width:680px){
+ .hero .hero-layout{grid-template-columns:1fr;grid-template-rows:minmax(230px,38vh) auto;gap:14px}
+ .hero-left{height:38vh;min-height:230px;width:min(78vw,390px);margin:0 auto}
+ .photo-envelope{width:min(82vw,410px);margin:12px auto 18px}
+ .letter{grid-template-columns:1fr;gap:18px}
+ .letter-roses{max-width:270px;margin:0 auto}
+ .photo-gift{width:min(78vw,350px)}
+ .teddy-scene{background-size:200% 300%}
+}
+@media(prefers-reduced-motion:reduce){.hero-left,.rose-photo,.final-winter.photo-final{animation:none!important}.scene.active{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
 <section class="scene hero active" id="s1">
-  <div class="sky"><canvas class="forest3d" id="forest3d" aria-hidden="true"></canvas><div class="moon"></div></div>
+  <div class="sky"><div class="moon"></div></div>
   <div class="hero-layout">
     <div class="hero-left" aria-hidden="true"><div class="tree-star">✦</div><div class="hero-gifts"><i></i><i></i><i></i></div></div>
     <div class="hero-copy">
@@ -292,29 +326,15 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
     </div>
   </div>
   <button class="music-toggle" id="musicToggle" type="button" aria-label="Управление музыкой" title="Музыка"><span>♫</span></button>
-  <audio id="cardMusic" loop preload="none" src="assets/new-year-music.mp3"></audio>
+  
   <p class="music-status" id="musicStatus" aria-live="polite"></p>
 </section>
-<section class="scene envelope-scene" id="s2"><div class="scene-inner"><div class="eyebrow">для тебя с любовью</div><h2>Открываю для тебя… ♡</h2><div class="envelope" id="envelope" onclick="openLetter()"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♡</div><div class="env-ribbon"></div></div><p class="hint" id="envHint">Нажми на конверт, чтобы открыть письмо</p></div></section>
+<section class="scene envelope-scene" id="s2"><div class="scene-inner"><div class="eyebrow">для тебя с любовью</div><h2>Открываю для тебя… ♡</h2><div class="envelope photo-envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть письмо" onclick="openLetter()"><span class="photo-hint">♡</span></div><p class="hint" id="envHint">Нажми на конверт, чтобы открыть письмо</p></div></section>
 <section class="scene letter-scene" id="s3">
   <div class="scene-inner">
     <article class="letter" id="letter">
       <div class="letter-roses" id="s3-roses" aria-label="Объёмный букет красных роз">
-        <svg viewBox="0 0 360 420" role="img" aria-hidden="true">
-          <defs>
-            <linearGradient id="rosePetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b83a43"/><stop offset=".55" stop-color="#761b2a"/><stop offset="1" stop-color="#3d101b"/></linearGradient>
-            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58734a"/><stop offset="1" stop-color="#1d3828"/></linearGradient>
-          </defs>
-          <g fill="none" stroke="#355238" stroke-width="7" stroke-linecap="round"><path d="M175 178L142 385M183 170L214 385M155 194L90 370M205 190L275 365M180 190L177 398"/></g>
-          <g fill="url(#leaf)"><path d="M145 275Q65 220 65 290Q100 330 145 275"/><path d="M205 270Q290 208 293 278Q250 323 205 270"/><path d="M124 330Q45 290 58 352Q93 379 124 330"/><path d="M230 326Q310 285 301 348Q267 380 230 326"/></g>
-          <g fill="url(#rosePetal)" stroke="#d17a6d" stroke-width="2">
-            <g transform="translate(95 92)"><path d="M0 25C-42-10-10-50 18-25C43-60 83-20 47 12C75 48 24 74 0 45C-30 70-65 30-35 5Z"/><path d="M0 20C-15-8 9-27 27-9C48 11 19 43 0 20Z" fill="#4a111e"/></g>
-            <g transform="translate(185 52) scale(1.12)"><path d="M0 25C-42-10-10-50 18-25C43-60 83-20 47 12C75 48 24 74 0 45C-30 70-65 30-35 5Z"/><path d="M0 20C-15-8 9-27 27-9C48 11 19 43 0 20Z" fill="#4a111e"/></g>
-            <g transform="translate(265 112) scale(.92)"><path d="M0 25C-42-10-10-50 18-25C43-60 83-20 47 12C75 48 24 74 0 45C-30 70-65 30-35 5Z"/><path d="M0 20C-15-8 9-27 27-9C48 11 19 43 0 20Z" fill="#4a111e"/></g>
-          </g>
-          <path d="M95 340Q180 385 270 340L251 398Q180 430 113 397Z" fill="#8d1d30" stroke="#d8ae78" stroke-width="5"/>
-          <path d="M180 382Q125 340 112 380Q125 420 180 382Q232 337 252 378Q245 419 180 382Z" fill="#a62b3e" stroke="#e0b87f" stroke-width="4"/>
-        </svg>
+        <img class="rose-photo" src="assets/afina-scenes.webp" alt="Букет алых роз" loading="eager">
       </div>
       <div class="letter-copy">
         <h2>Афина ♡</h2>
@@ -329,10 +349,10 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
     <button class="btn" onclick="go(4)">Продолжить</button>
   </div>
 </section>
-<section class="scene gift-scene" id="s4"><div class="scene-inner"><div class="eyebrow">ещё один сюрприз</div><h2>А теперь для тебя<br>ещё один подарок… ♡</h2><div class="gift" id="gift" onclick="openGift()"><div class="gift-base"></div><div class="gift-lid"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow">♧</div><div class="gift-heart">♡</div></div><button class="btn" id="giftBtn" onclick="openGift()">Получить подарок ♡</button></div></section>
+<section class="scene gift-scene" id="s4"><div class="scene-inner"><div class="eyebrow">ещё один сюрприз</div><h2>А теперь для тебя<br>ещё один подарок… ♡</h2><div class="gift photo-gift" id="gift" role="button" tabindex="0" aria-label="Открыть подарок" onclick="openGift()"><span class="photo-hint">♡</span></div><button class="btn" id="giftBtn" onclick="openGift()">Получить подарок ♡</button></div></section>
 <section class="scene teddy-scene" id="s5"><div class="scene-inner"><div class="teddy-layout"><img class="teddy" src="assets/afina_teddy.jpeg" alt="Плюшевый мишка — подарок для Афины" onerror="this.style.display='none';document.getElementById('teddyMissing').classList.remove('hidden')"><div class="teddy-words"><h2>Этот мишка<br>теперь твой ♡</h2><p id="teddyMissing" class="hint hidden">Здесь появится твой настоящий мишка</p><p class="teddy-note">Пусть он напоминает тебе обо мне и согревает, даже когда меня нет рядом.</p><p class="teddy-love">Я люблю тебя, Афина! ♡</p><button class="btn" onclick="go(6)">Продолжить</button></div></div></div></section>
 <section class="scene final-scene" id="s6">
-  <div class="final-winter" aria-hidden="true"><div class="final-cabin"><span></span><i></i></div><div class="final-snow-heart">♥</div></div>
+  <div class="final-winter photo-final" aria-hidden="true"></div>
   <div class="scene-inner">
     <div class="eyebrow">для самой любимой</div>
     <h2>С Новым годом,<br>моя любовь! ♡</h2>
@@ -344,8 +364,8 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 
 <script>
 const snow=document.getElementById('snow');for(let i=0;i<75;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=.25+Math.random()*.7;f.style.width=f.style.height=(2+Math.random()*4)+'px';snow.appendChild(f)}
-function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});window.dispatchEvent(new CustomEvent('card-scene-change',{detail:n}));}
-const music=document.getElementById('cardMusic'),musicToggle=document.getElementById('musicToggle'),musicStatus=document.getElementById('musicStatus');
+function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+const musicToggle=document.getElementById('musicToggle'),musicStatus=document.getElementById('musicStatus');
 let musicContext=null,musicMaster=null,musicTimer=null,musicStep=0,musicOn=false;
 const musicChords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
 function musicTone(freq,when,duration,volume,type='sine'){
@@ -380,222 +400,14 @@ function stopMusic(){
 musicToggle.addEventListener('click',async()=>{try{if(musicOn)stopMusic();else await startMusic();}catch(e){musicStatus.textContent='Не удалось включить музыку в этом браузере';}});
 function openLetter(){
  const envelope=document.getElementById('envelope');envelope?.classList.add('open');
- window.dispatchEvent(new CustomEvent('card-envelope-open'));
+ 
  setTimeout(()=>{go(3);requestAnimationFrame(()=>document.getElementById('letter')?.classList.add('show'));},720);
 }
 function openGift(){
  document.getElementById('gift')?.classList.add('open');
- window.dispatchEvent(new CustomEvent('card-gift-open'));
+ 
  setTimeout(()=>go(5),950);
 }
 
 </script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isMobile = matchMedia('(max-width: 700px)').matches;
-const renderers = [];
-const worlds = new Map();
-const gold = new THREE.MeshPhysicalMaterial({color:0xc9a66c,metalness:.72,roughness:.27,clearcoat:.65});
-const burgundy = new THREE.MeshPhysicalMaterial({color:0x681629,roughness:.3,metalness:.12,clearcoat:.8});
-const cream = new THREE.MeshPhysicalMaterial({color:0xe9d9bd,roughness:.68});
-const darkWood = new THREE.MeshStandardMaterial({color:0x34251f,roughness:.88});
-const snowMat = new THREE.MeshStandardMaterial({color:0xeceff0,roughness:.96});
-const green = new THREE.MeshStandardMaterial({color:0x183a2d,roughness:.84});
-const pine2 = new THREE.MeshStandardMaterial({color:0x254735,roughness:.9});
-const leafMat = new THREE.MeshPhysicalMaterial({color:0x244b32,roughness:.42,side:THREE.DoubleSide});
-const roseMat = new THREE.MeshPhysicalMaterial({color:0x8c172a,roughness:.34,metalness:.02,clearcoat:.72,clearcoatRoughness:.2,side:THREE.DoubleSide});
-const roseLight = new THREE.MeshPhysicalMaterial({color:0xb32c3e,roughness:.36,clearcoat:.7,side:THREE.DoubleSide});
-function mat(color,roughness=.7,metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness});}
-function addLights(scene,warm=true){
- scene.add(new THREE.HemisphereLight(0xdce7f1,0x1b1718,1.05));
- const key=new THREE.DirectionalLight(0xe4e9f4,2.1);key.position.set(-6,10,8);scene.add(key);
- const fill=new THREE.DirectionalLight(0xffc987,warm?1.15:.45);fill.position.set(6,4,4);scene.add(fill);
- const point=new THREE.PointLight(0xffbd78,warm?24:8,18);point.position.set(0,3,1);scene.add(point);
-}
-function makeSnow(scene,count=430,spread=18){
- const p=new Float32Array(count*3),v=new Float32Array(count);
- for(let i=0;i<count;i++){p[i*3]=(Math.random()-.5)*spread*2;p[i*3+1]=Math.random()*12;p[i*3+2]=(Math.random()-.5)*spread;v[i]=.008+Math.random()*.018;}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
- const points=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:isMobile?.045:.06,transparent:true,opacity:.78,depthWrite:false}));
- scene.add(points);return {p,v,g,count,spread};
-}
-function addFir(group,x,z,h=6,seed=1){
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.11,.23,h*.22,10),mat(0x463329,.98));trunk.position.set(x,h*.11,z);group.add(trunk);
- const levels=12;
- for(let l=0;l<levels;l++){
-  const t=l/levels, y=h*(.18+t*.72), radius=h*(.31*(1-t)+.025)*(0.94+Math.sin(seed*13+l*2)*.035);
-  const arms=7;
-  for(let a=0;a<arms;a++){
-   const ang=a/arms*Math.PI*2+l*.43+seed*.7;
-   const branch=new THREE.Mesh(new THREE.CylinderGeometry(.012,.045,radius*1.16,5),mat(0x304333,.94));
-   branch.position.set(x+Math.cos(ang)*radius*.48,y-radius*.18,z+Math.sin(ang)*radius*.48);
-   branch.rotation.z=Math.cos(ang)*-.72;branch.rotation.x=Math.sin(ang)*.72;group.add(branch);
-   const needle=new THREE.Mesh(new THREE.ConeGeometry(radius*.27,radius*.98,7),l%3===0?pine2:green);
-   needle.position.set(x+Math.cos(ang)*radius*.48,y+radius*.05,z+Math.sin(ang)*radius*.48);
-   needle.rotation.z=Math.cos(ang)*-.28;needle.rotation.x=Math.sin(ang)*.28;group.add(needle);
-  }
- }
-}
-function createCabin(group,x=0,z=-4,scale=1){
- const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);group.add(g);
- const wall=new THREE.Mesh(new THREE.BoxGeometry(3.8,2.25,2.8),darkWood);wall.position.y=1.15;g.add(wall);
- const roofMat=mat(0x252a30,.88);
- for(const side of [-1,1]){
-  const roof=new THREE.Mesh(new THREE.BoxGeometry(2.35,.17,3.2),roofMat);roof.position.set(side*.72,2.55,0);roof.rotation.z=side*.51;g.add(roof);
-  const snow=new THREE.Mesh(new THREE.BoxGeometry(2.35,.08,3.2),snowMat);snow.position.set(side*.72,2.65,.015);snow.rotation.z=side*.51;g.add(snow);
- }
- const windowMat=new THREE.MeshStandardMaterial({color:0xffc36c,emissive:0xffa43d,emissiveIntensity:1.8});
- for(const xw of [-1.12,1.12]){
-  const frame=new THREE.Mesh(new THREE.BoxGeometry(.78,.96,.12),mat(0x211b18,.7));frame.position.set(xw,1.35,1.46);g.add(frame);
-  const win=new THREE.Mesh(new THREE.PlaneGeometry(.57,.74),windowMat);win.position.set(xw,1.35,1.53);g.add(win);
-  const cross=new THREE.Mesh(new THREE.BoxGeometry(.035,.78,.04),gold);cross.position.set(xw,1.35,1.57);g.add(cross);
- }
- const door=new THREE.Mesh(new THREE.BoxGeometry(.56,1.32,.12),mat(0x211714,.85));door.position.set(0,.68,1.48);g.add(door);
- return g;
-}
-function buildForest(scene){
- const group=new THREE.Group();scene.add(group);
- addFir(group,-6,-2,8,2);addFir(group,6,-3,7.3,3);addFir(group,-8,-5,6.2,4);addFir(group,8,-6,6.4,5);addFir(group,-3,-7,5.7,6);addFir(group,3,-8,5.8,7);
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),snowMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.12;group.add(floor);
- createCabin(group,0,-8,.9);
- // foreground decorated fir and ornaments
- addFir(group,-3.9,1,7.4,11);
- const baubles=[0xc9a16a,0x9b2337,0xd7d0bc];
- for(let i=0;i<17;i++){
-  const y=1.5+(i%6)*.78,angle=i*2.399,r=2.2*(1-y/8.4);
-  const b=new THREE.Mesh(new THREE.SphereGeometry(.105+(i%3)*.018,16,12),new THREE.MeshPhysicalMaterial({color:baubles[i%3],metalness:.72,roughness:.2,clearcoat:1}));
-  b.position.set(-3.9+Math.cos(angle)*r,y,1+Math.sin(angle)*r);group.add(b);
- }
- // low, warm presents
- for(let i=0;i<3;i++){
-  const box=new THREE.Group();box.position.set(-3.8+(i-1)*.75,.28,2.2+Math.abs(i-1)*.18);group.add(box);
-  const w=.62+(i===1?.2:0);const body=new THREE.Mesh(new THREE.BoxGeometry(w,.52,.56),i===1?burgundy:mat(0x5a1724,.36));box.add(body);
-  const band=new THREE.Mesh(new THREE.BoxGeometry(.09,.54,.58),gold);box.add(band);
-  const top=new THREE.Mesh(new THREE.BoxGeometry(w,.06,.58),gold);top.position.y=.27;box.add(top);
- }
- return group;
-}
-function envelopeModel(group){
- const g=new THREE.Group();group.add(g);
- const base=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.3,.16),cream);g.add(base);
- const frontShape=new THREE.Shape();frontShape.moveTo(-2.6,-1.65);frontShape.lineTo(0,.42);frontShape.lineTo(2.6,-1.65);frontShape.lineTo(-2.6,-1.65);
- const front=new THREE.Mesh(new THREE.ShapeGeometry(frontShape),mat(0xd9c5a5,.78));front.position.z=.095;g.add(front);
- const flapGroup=new THREE.Group();flapGroup.position.set(0,1.65,.1);g.add(flapGroup);
- const flapShape=new THREE.Shape();flapShape.moveTo(-2.6,0);flapShape.lineTo(2.6,0);flapShape.lineTo(0,-2.05);flapShape.closePath();
- const flap=new THREE.Mesh(new THREE.ShapeGeometry(flapShape),mat(0xe6d4b8,.72));flap.rotation.x=-Math.PI/2;flap.position.y=0;flapGroup.add(flap);
- const ribbon=new THREE.Mesh(new THREE.BoxGeometry(.52,3.3,.08),burgundy);ribbon.position.set(0,0,.2);g.add(ribbon);
- const seal=new THREE.Mesh(new THREE.SphereGeometry(.38,32,24),new THREE.MeshPhysicalMaterial({color:0x74162b,roughness:.24,clearcoat:1}));seal.scale.z=.28;seal.position.set(0,-.05,.34);g.add(seal);
- const heart=new THREE.Mesh(new THREE.ShapeGeometry(heartShape()),gold);heart.scale.set(.18,.18,.18);heart.position.set(0,-.05,.45);g.add(heart);
- g.rotation.x=-.12;g.rotation.y=-.13;return {group:g,flapGroup,seal};
-}
-function heartShape(){const s=new THREE.Shape();s.moveTo(0,-.35);s.bezierCurveTo(-.65,.1,-.62,.65,-.18,.62);s.bezierCurveTo(0,.62,.08,.42,0,.34);s.bezierCurveTo(.12,.52,.4,.7,.62,.46);s.bezierCurveTo(.92,.12,.52,-.2,0,-.35);return s;}
-function petalGeometry(){
- const verts=[],norms=[],uv=[],indices=[],U=14,V=10;
- for(let i=0;i<=U;i++){const u=i/U;for(let j=0;j<=V;j++){const v=j/V;const width=Math.pow(Math.sin(Math.PI*u),.72)*(.32+.22*v);
- const x=(u-.5)*1.25,y=Math.sin(u*Math.PI)*.34+v*v*.16,z=(v-.5)*width;
- verts.push(x,y,z);uv.push(u,v);}}
- for(let i=0;i<U;i++)for(let j=0;j<V;j++){const a=i*(V+1)+j,b=a+V+1;indices.push(a,b,a+1,b,b+1,a+1);}
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();return geo;
-}
-function makeRose(parent,x,y,z,scale=1,seed=0){
- const rose=new THREE.Group();rose.position.set(x,y,z);rose.scale.setScalar(scale);parent.add(rose);
- const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,1.75,9),mat(0x25462e,.85));stem.position.y=-.78;rose.add(stem);
- for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),leafMat);leaf.scale.set(.34,.075,.13);leaf.position.set((i%2?1:-1)*.19,-.45-i*.22,(i%2?1:-1)*.06);leaf.rotation.z=(i%2?-.4:.4);rose.add(leaf);}
- const pg=petalGeometry();
- for(let layer=0;layer<4;layer++){
-  const n=layer===0?5:layer===1?7:layer===2?9:11;
-  for(let i=0;i<n;i++){
-   const p=new THREE.Mesh(pg,layer%2?roseLight:roseMat);
-   const a=(i/n)*Math.PI*2+layer*.39+seed;
-   const radius=.07+layer*.095;
-   p.position.set(Math.cos(a)*radius,.13+layer*.055,Math.sin(a)*radius);
-   p.rotation.set(-.2+layer*.14, -a+Math.PI/2, Math.sin(a)*.12);
-   p.scale.set(.72+layer*.09,.82+layer*.07,.75+layer*.1);rose.add(p);
-  }
- }
- const center=new THREE.Mesh(new THREE.SphereGeometry(.17,18,14),roseMat);center.scale.set(1,.75,1);center.position.y=.28;rose.add(center);
- return rose;
-}
-function bouquetModel(group){
- const g=new THREE.Group();group.add(g);
- const wrap=new THREE.Mesh(new THREE.ConeGeometry(1.25,2.25,5,1,true),mat(0x7d1b2c,.52));wrap.position.set(0,-.42,0);wrap.rotation.x=Math.PI;g.add(wrap);
- const ribbon=new THREE.Mesh(new THREE.TorusGeometry(.92,.065,10,64),gold);ribbon.position.y=-1.05;ribbon.rotation.x=Math.PI/2;g.add(ribbon);
- const positions=[[-.95,1.1,.1],[-.35,1.48,0],[.4,1.5,.1],[1.0,1.02,0],[0,.85,.48]];
- positions.forEach((p,i)=>makeRose(g,p[0],p[1],p[2],.72+(i%2)*.08,i*.72));
- g.rotation.z=-.09;return g;
-}
-function giftModel(group,open=false){
- const g=new THREE.Group();group.add(g);
- const base=new THREE.Mesh(new THREE.BoxGeometry(3.25,2.1,2.55),burgundy);base.position.y=-.2;g.add(base);
- const lidGroup=new THREE.Group();lidGroup.position.set(0,.88,0);g.add(lidGroup);
- const lid=new THREE.Mesh(new THREE.BoxGeometry(3.48,.42,2.78),new THREE.MeshPhysicalMaterial({color:0x8c1d32,roughness:.26,clearcoat:.9}));lidGroup.add(lid);
- const vertical=new THREE.Mesh(new THREE.BoxGeometry(.42,2.35,2.62),gold);vertical.position.y=-.02;g.add(vertical);
- const horizontal=new THREE.Mesh(new THREE.BoxGeometry(3.3,.32,2.62),gold);horizontal.position.y=.3;g.add(horizontal);
- for(const side of [-1,1]){const loop=new THREE.Mesh(new THREE.TorusGeometry(.53,.105,16,48,Math.PI*1.75),gold);loop.position.set(side*.42,1.28,0);loop.rotation.z=side*.25;g.add(loop);}
- const knot=new THREE.Mesh(new THREE.SphereGeometry(.2,20,16),gold);knot.position.set(0,1.15,.05);g.add(knot);
- return {group:g,lidGroup};
-}
-function finalModel(group){
- const g=new THREE.Group();group.add(g);createCabin(g,0,-3.4,.95);
- const snowGround=new THREE.Mesh(new THREE.PlaneGeometry(45,45),snowMat);snowGround.rotation.x=-Math.PI/2;snowGround.position.y=-.04;g.add(snowGround);
- addFir(g,-5,-3,7,9);addFir(g,5,-4,6.4,10);
- const heartGeo=new THREE.ExtrudeGeometry(heartShape(),{depth:.12,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.08,bevelThickness:.08});
- const heart=new THREE.Mesh(heartGeo,new THREE.MeshPhysicalMaterial({color:0xc33c4d,emissive:0x8c172a,emissiveIntensity:1.4,roughness:.18,metalness:.12,clearcoat:1}));heart.scale.set(1.6,1.6,1.6);heart.rotation.x=-.15;heart.position.set(0,.18,2);g.add(heart);
- const light=new THREE.PointLight(0xff7c78,35,10);light.position.set(0,1.4,3);g.add(light);
- return g;
-}
-function setupCanvas(id,build,camPos,target){
- const host=document.getElementById(id);if(!host)return;
- const canvas=document.createElement('canvas');canvas.className='cinema3d';canvas.setAttribute('aria-hidden','true');host.prepend(canvas);
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.25:1.6));renderer.setSize(host.clientWidth,host.clientHeight,false);
- renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x100b0d,.018);addLights(scene);
- const camera=new THREE.PerspectiveCamera(38,host.clientWidth/host.clientHeight,.1,100);camera.position.set(...camPos);camera.lookAt(...target);
- const group=new THREE.Group();scene.add(group);const object=build(group);
- const snow=makeSnow(scene,isMobile?190:330,13);
- const state={renderer,scene,camera,group,object,snow,host,canvas,active:false,clock:0};worlds.set(id==='s3-roses'?'s3':id,state);renderers.push(state);
- const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
- new ResizeObserver(resize).observe(host);
- return state;
-}
-const forestCanvas=document.getElementById('forest3d');
-if(forestCanvas){
- const renderer=new THREE.WebGLRenderer({canvas:forestCanvas,alpha:true,antialias:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.2:1.5));renderer.setSize(forestCanvas.clientWidth,forestCanvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x111a1d,.014);addLights(scene);
- const camera=new THREE.PerspectiveCamera(42,forestCanvas.clientWidth/forestCanvas.clientHeight,.1,100);camera.position.set(-.5,4.7,18);camera.lookAt(-1,2.6,-2);
- const forest=buildForest(scene);const snow=makeSnow(scene,isMobile?220:390,18);
- const state={renderer,scene,camera,group:forest,snow,host:forestCanvas.parentElement,canvas:forestCanvas,active:true,clock:0};worlds.set('s1',state);renderers.push(state);
- new ResizeObserver(()=>{const w=forestCanvas.clientWidth,h=forestCanvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}}).observe(forestCanvas);
-}
-setupCanvas('s2',g=>envelopeModel(g),[0,1.5,10],[0,0,0]);
-setupCanvas('s3-roses',g=>bouquetModel(g),[0,.5,6.8],[0,.15,0]);
-setupCanvas('s4',g=>giftModel(g),[0,1.1,9],[0,0,0]);
-setupCanvas('s5',g=>giftModel(g,true),[0,1.2,10],[0,0,0]);
-setupCanvas('s6',g=>finalModel(g),[0,5.5,17],[0,1.8,-1]);
-document.body.classList.add('webgl-ready');
-
-let activeId='s1',last=0,pointerX=0,pointerY=0;
-window.addEventListener('pointermove',e=>{pointerX=e.clientX/innerWidth-.5;pointerY=e.clientY/innerHeight-.5},{passive:true});
-window.addEventListener('card-scene-change',e=>{activeId='s'+e.detail;});
-window.addEventListener('card-envelope-open',()=>{const s=worlds.get('s2');if(s?.object?.flapGroup){s.object.flapGroup.rotation.x=-Math.PI*.83;s.object.seal.visible=false;}});
-window.addEventListener('card-gift-open',()=>{const s=worlds.get('s4');if(s?.object?.lidGroup){s.object.lidGroup.rotation.z=-.42;s.object.lidGroup.position.y=2.1;}});
-function frame(now){
- requestAnimationFrame(frame);if(document.hidden||now-last<(reduced?100:33))return;last=now;
- for(const [id,s] of worlds){
-  const active=id===activeId||id==='s1'&&activeId==='s1';s.active=active;
-  if(!active)continue;
-  s.clock+=.016;
-  if(s.snow){const p=s.snow.p;for(let i=0;i<s.snow.count;i++){p[i*3+1]-=s.snow.v[i];p[i*3]+=.002;if(p[i*3+1]<-.2){p[i*3+1]=12;p[i*3]=(Math.random()-.5)*s.snow.spread*2;}}s.snow.g.attributes.position.needsUpdate=true;}
-  s.camera.position.x+=(pointerX*.38-(s.camera.position.x-(id==='s1'?-.5:0)))*.012;
-  s.camera.position.y+=(Math.max(1,s.camera.position.y)+pointerY*-.12-s.camera.position.y)*.01;
-  if(s.group&&id!=='s1')s.group.rotation.y=Math.sin(s.clock*.25)*.025;
-  s.renderer.render(s.scene,s.camera);
- }
-}
-requestAnimationFrame(frame);
-</script></body></html>
+</body></html>
