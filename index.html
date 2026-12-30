@@ -310,6 +310,21 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 }
 @media(prefers-reduced-motion:reduce){.hero-left,.rose-photo,.final-winter.photo-final{animation:none!important}.scene.active{animation:none!important}}
 
+
+/* Visibility fix: keep photographic layers above the scene dimmer */
+.scene:before{z-index:0!important}
+.hero .hero-layout{position:relative;z-index:2}
+.hero-left,.photo-envelope,.rose-photo,.photo-gift{position:relative;z-index:2;background-color:#211719}
+.photo-envelope{display:block;background-color:#3a2020}
+.letter-roses{position:relative;z-index:2;background:#241516}
+.rose-photo{min-height:180px}
+.teddy-scene{background-image:none!important}
+.teddy-scene:after{content:"";position:absolute;inset:0;z-index:1;background-image:url('assets/afina-scenes.webp');background-repeat:no-repeat;background-size:200% 300%;background-position:0 100%;pointer-events:none}
+.teddy-scene .scene-inner{position:relative;z-index:3}
+.final-winter.photo-final{z-index:1}
+.final-scene .scene-inner{position:relative;z-index:3}
+@media(max-width:680px){.hero .hero-layout{z-index:2}.photo-envelope,.photo-gift{z-index:2}}
+
 </style>
 </head>
 <body>
