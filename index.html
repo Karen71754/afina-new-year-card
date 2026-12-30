@@ -247,25 +247,25 @@ html,body{background:#070608;color:#f5e8d6}
 .scene{isolation:isolate}
 .cinema3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
 .hero .sky{z-index:0}
-.hero-left:after,.hero-left .tree-star,.hero-gifts{display:none!important}
+body.webgl-ready .hero-left:after,body.webgl-ready .hero-left .tree-star,body.webgl-ready .hero-gifts{display:none!important}
 .hero-left{min-height:440px;pointer-events:none}
 .hero-copy{position:relative;z-index:4}
 .hero .hero-layout{position:relative;z-index:3}
 #s2 .scene-inner,#s3 .scene-inner,#s4 .scene-inner,#s5 .scene-inner,#s6 .scene-inner{position:relative;z-index:3}
-#s2 .envelope{opacity:.025;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:4;filter:none}
-#s2 .envelope .env-back,#s2 .envelope .env-front,#s2 .envelope .env-flap,#s2 .envelope .seal,#s2 .envelope .env-ribbon{opacity:0}
+body.webgl-ready #s2 .envelope{opacity:.025;position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:4;filter:none}
+body.webgl-ready #s2 .envelope .env-back,body.webgl-ready #s2 .envelope .env-front,body.webgl-ready #s2 .envelope .env-flap,body.webgl-ready #s2 .envelope .seal,body.webgl-ready #s2 .envelope .env-ribbon{opacity:0}
 #s2 .envelope{width:min(82vw,470px);height:300px}
 #s3 .letter{position:relative;z-index:3;background:rgba(241,228,207,.96);backdrop-filter:blur(8px)}
-#s3 .letter-roses{visibility:visible;position:relative;min-height:320px;overflow:visible}#s3 .letter-roses svg{display:none}
+#s3 .letter-roses{visibility:visible;position:relative;min-height:320px;overflow:visible}body.webgl-ready #s3 .letter-roses svg{display:none}
 #s3 .letter{grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr)}
-#s4 .gift{opacity:.02;position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:4;pointer-events:auto}
-#s4 .gift.open{transform:translate(-50%,-50%)}
-#s4 .gift-base,#s4 .gift-lid,#s4 .ribbon-v,#s4 .ribbon-h,#s4 .bow,#s4 .gift-heart{opacity:0}
+body.webgl-ready #s4 .gift{opacity:.02;position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:4;pointer-events:auto}
+body.webgl-ready #s4 .gift.open{transform:translate(-50%,-50%)}
+body.webgl-ready #s4 .gift-base,body.webgl-ready #s4 .gift-lid,body.webgl-ready #s4 .ribbon-v,body.webgl-ready #s4 .ribbon-h,body.webgl-ready #s4 .bow,body.webgl-ready #s4 .gift-heart{opacity:0}
 #s5 .teddy{position:relative;z-index:4;filter:drop-shadow(0 26px 35px #0009);max-height:min(55vh,440px);width:min(45vw,360px);object-fit:contain}
 #s5 .teddy-layout{position:relative;z-index:3}
-#s6 .final-winter{opacity:.12}
+body.webgl-ready #s6 .final-winter{opacity:.12}
 #s6 .final-scene .scene-inner{position:relative;z-index:4}
-#s6 .final-snow-heart{display:none}
+body.webgl-ready #s6 .final-snow-heart{display:none}
 @media(max-width:700px){
  .hero-left{min-height:32vh;height:32vh}
  .hero .hero-layout{grid-template-rows:32vh auto}
@@ -346,8 +346,50 @@ html,body{background:#070608;color:#f5e8d6}
 const snow=document.getElementById('snow');for(let i=0;i<75;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=.25+Math.random()*.7;f.style.width=f.style.height=(2+Math.random()*4)+'px';snow.appendChild(f)}
 function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});window.dispatchEvent(new CustomEvent('card-scene-change',{detail:n}));}
 const music=document.getElementById('cardMusic'),musicToggle=document.getElementById('musicToggle'),musicStatus=document.getElementById('musicStatus');
-musicToggle.addEventListener('click',async()=>{try{if(music.paused){await music.play();musicToggle.classList.add('playing');musicToggle.setAttribute('aria-label','Выключить музыку');musicStatus.textContent='Музыка включена'}else{music.pause();musicToggle.classList.remove('playing');musicToggle.setAttribute('aria-label','Включить музыку');musicStatus.textContent='Музыка выключена'}}catch(e){musicStatus.textContent='Добавь аудиофайл assets/new-year-music.mp3';}});
+let musicContext=null,musicMaster=null,musicTimer=null,musicStep=0,musicOn=false;
+const musicChords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
+function musicTone(freq,when,duration,volume,type='sine'){
+ const osc=musicContext.createOscillator(),gain=musicContext.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.12);
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(gain);gain.connect(musicMaster);osc.start(when);osc.stop(when+duration+.03);
+}
+async function startMusic(){
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(!AudioEngine){musicStatus.textContent='Этот браузер не поддерживает воспроизведение музыки';return;}
+ if(!musicContext){musicContext=new AudioEngine();musicMaster=musicContext.createGain();musicMaster.gain.value=.42;musicMaster.connect(musicContext.destination);}
+ await musicContext.resume();musicOn=true;musicStep=0;
+ const tick=()=>{
+  if(!musicOn||!musicContext)return;
+  const now=musicContext.currentTime+.04,chord=musicChords[Math.floor(musicStep/8)%musicChords.length];
+  if(musicStep%8===0)chord.forEach(n=>musicTone(n/2,now,4.7,.012,'triangle'));
+  const melody=[chord[2]*2,chord[1]*2,chord[0]*2,chord[1]*2,chord[2]*2,chord[1]*2,chord[0]*2,chord[1]*2];
+  musicTone(melody[musicStep%8],now,1.05,.035,'sine');
+  if(musicStep%4===2)musicTone(melody[musicStep%8]*2,now,.72,.012,'sine');
+  musicStep++;
+ };
+ tick();musicTimer=setInterval(tick,650);
+ musicToggle.classList.add('playing');musicToggle.setAttribute('aria-label','Выключить музыку');musicStatus.textContent='Музыка играет';
+}
+function stopMusic(){
+ musicOn=false;if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+ if(musicContext&&musicContext.state==='running')musicContext.suspend();
+ musicToggle.classList.remove('playing');musicToggle.setAttribute('aria-label','Включить музыку');musicStatus.textContent='Музыка выключена';
+}
+musicToggle.addEventListener('click',async()=>{try{if(musicOn)stopMusic();else await startMusic();}catch(e){musicStatus.textContent='Не удалось включить музыку в этом браузере';}});
+function openLetter(){
+ const envelope=document.getElementById('envelope');envelope?.classList.add('open');
+ window.dispatchEvent(new CustomEvent('card-envelope-open'));
+ setTimeout(()=>{go(3);requestAnimationFrame(()=>document.getElementById('letter')?.classList.add('show'));},720);
+}
+function openGift(){
+ document.getElementById('gift')?.classList.add('open');
+ window.dispatchEvent(new CustomEvent('card-gift-open'));
+ setTimeout(()=>go(5),950);
+}
 
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
@@ -535,6 +577,7 @@ setupCanvas('s3-roses',g=>bouquetModel(g),[0,.5,6.8],[0,.15,0]);
 setupCanvas('s4',g=>giftModel(g),[0,1.1,9],[0,0,0]);
 setupCanvas('s5',g=>giftModel(g,true),[0,1.2,10],[0,0,0]);
 setupCanvas('s6',g=>finalModel(g),[0,5.5,17],[0,1.8,-1]);
+document.body.classList.add('webgl-ready');
 
 let activeId='s1',last=0,pointerX=0,pointerY=0;
 window.addEventListener('pointermove',e=>{pointerX=e.clientX/innerWidth-.5;pointerY=e.clientY/innerHeight-.5},{passive:true});
