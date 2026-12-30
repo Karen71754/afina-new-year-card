@@ -14,6 +14,36 @@
 <style id="first-paint-background">
 html,body{background:#101b25}
 #s1{background-color:#101b25;background-image:linear-gradient(90deg,rgba(8,6,7,.08),rgba(8,6,7,.58)),linear-gradient(0deg,rgba(5,4,5,.42),transparent 42%),url("/assets/afina-scenes.webp");background-size:200% 300%;background-position:0 0;background-repeat:no-repeat}
+
+/* Gift screen refinement: crisp artwork, clear text hierarchy and a gentle lift. */
+#s4 .scene-inner{position:relative!important;z-index:3!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;overflow:visible!important}
+#s4 .scene-inner h2{position:relative!important;z-index:4!important;margin:10px 0 0!important;text-shadow:0 3px 22px rgba(0,0,0,.62)!important}
+#s4 .photo-gift{
+  position:relative!important;z-index:2!important;
+  width:clamp(245px,34vw,390px)!important;height:clamp(190px,29vh,290px)!important;
+  aspect-ratio:auto!important;margin:22px auto 0!important;
+  background-image:url("https://images.unsplash.com/photo-1608679142063-efb616b4dd81?auto=format&fit=crop&w=1200&q=90")!important;
+  background-size:cover!important;background-position:center 52%!important;
+  border:1px solid rgba(238,205,151,.72)!important;border-radius:18px!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.48),0 0 0 5px rgba(225,193,125,.10),inset 0 0 0 1px rgba(255,255,255,.18)!important;
+  filter:none!important;transform:translateY(12px)!important;
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),box-shadow .75s ease,filter .75s ease!important;
+  animation:giftFloat 4.8s ease-in-out infinite!important;
+}
+#s4 .photo-gift:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,rgba(255,236,198,.16),transparent 42%,rgba(30,5,12,.22));pointer-events:none}
+#s4 .photo-gift .photo-hint{z-index:2;bottom:10%!important;font-size:clamp(35px,5vw,52px)!important}
+#s4 .photo-gift.open{transform:translateY(8px) scale(1.045)!important;filter:brightness(1.12) saturate(1.08)!important;box-shadow:0 30px 75px rgba(0,0,0,.58),0 0 35px rgba(238,195,121,.34)!important;animation:none!important}
+#s4 #giftBtn{position:relative!important;z-index:5!important;margin:30px 0 0!important;transform:translateY(8px)!important;box-shadow:0 9px 28px rgba(0,0,0,.32)!important}
+@keyframes giftFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+#s5 .teddy{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 16px 24px rgba(0,0,0,.34))!important}
+@media(max-width:700px){
+ #s4 .scene-inner{justify-content:center!important;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 18px)!important}
+ #s4 .scene-inner h2{margin-top:8px!important;font-size:clamp(31px,8.2vw,42px)!important}
+ #s4 .photo-gift{width:min(78vw,330px)!important;height:clamp(165px,23vh,205px)!important;margin-top:18px!important;transform:translateY(10px)!important}
+ #s4 .photo-gift.open{transform:translateY(8px) scale(1.035)!important}
+ #s4 #giftBtn{margin-top:24px!important;transform:translateY(7px)!important}
+}
+
 </style>
 <title>Афине ♡ — с Новым годом</title>
 <style>
@@ -1736,4 +1766,41 @@ function openGift(){
  }
 })();
 </script>
+
+<script>
+/* Remove only the connected dark/grey backdrop around the original teddy photo. */
+(function(){
+ const teddy=document.querySelector('#s5 .teddy');
+ if(!teddy)return;
+ const cutout=()=>{
+  if(teddy.dataset.cutoutDone||!teddy.naturalWidth)return;
+  teddy.dataset.cutoutDone='1';
+  try{
+   const w=teddy.naturalWidth,h=teddy.naturalHeight,canvas=document.createElement('canvas');
+   canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});
+   ctx.drawImage(teddy,0,0);
+   const frame=ctx.getImageData(0,0,w,h),d=frame.data,total=w*h;
+   const bg=[d[0],d[1],d[2]],seen=new Uint8Array(total),queue=new Int32Array(total);
+   let head=0,tail=0;
+   const add=(p)=>{if(p<0||p>=total||seen[p])return;const i=p*4,r=d[i],g=d[i+1],b=d[i+2];
+    const dist=Math.sqrt((r-bg[0])**2+(g-bg[1])**2+(b-bg[2])**2);
+    if(dist<66&&Math.max(r,g,b)<112){seen[p]=1;queue[tail++]=p;}
+   };
+   for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}
+   for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+   while(head<tail){const p=queue[head++],x=p%w,y=(p/w)|0;
+    if(x>0)add(p-1);if(x<w-1)add(p+1);if(y>0)add(p-w);if(y<h-1)add(p+w);
+   }
+   for(let p=0;p<total;p++)if(seen[p]){const i=p*4;
+    const dist=Math.sqrt((d[i]-bg[0])**2+(d[i+1]-bg[1])**2+(d[i+2]-bg[2])**2);
+    d[i+3]=dist<42?0:Math.min(d[i+3],Math.round((dist-42)/24*255));
+   }
+   ctx.putImageData(frame,0,0);teddy.src=canvas.toDataURL('image/png');
+  }catch(e){teddy.dataset.cutoutDone='';}
+ };
+ if(teddy.complete)cutout();else teddy.addEventListener('load',cutout,{once:true});
+})();
+</script>
+
 </body></html>
