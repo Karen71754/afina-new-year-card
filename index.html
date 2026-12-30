@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b25"><meta name="description" content="Новогодняя открытка для Афины — с любовью от Карена.">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="//images.unsplash.com">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1765127585995-153d3b278b1c?auto=format&amp;fit=crop&amp;w=2400&amp;q=88">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1741948924635-13a7ddbc6a05?auto=format&amp;fit=crop&amp;w=2200&amp;q=85">
 <title>Афине ♡ — с Новым годом</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap');
@@ -1509,6 +1513,93 @@ body>section.scene.active{
   }
 }
 
+
+
+/* Final viewport positioning: the envelope is centered independently of surrounding text. */
+#s2{display:block!important;overflow:hidden!important}
+#s2 .scene-inner{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  min-height:0!important;margin:0!important;padding:0!important;
+  display:block!important;
+}
+#s2 .scene-inner>.eyebrow{
+  position:absolute!important;top:calc(env(safe-area-inset-top) + clamp(24px,8vh,76px))!important;
+  left:16px!important;right:16px!important;margin:0!important;text-align:center!important;
+}
+#s2 .scene-inner>h2{
+  position:absolute!important;top:calc(env(safe-area-inset-top) + clamp(58px,15vh,138px))!important;
+  left:16px!important;right:16px!important;width:auto!important;margin:0!important;
+  text-align:center!important;font-size:clamp(32px,6vw,58px)!important;line-height:1.08!important;
+}
+#s2 .scene-inner>.photo-envelope{
+  position:absolute!important;left:50%!important;top:50%!important;
+  width:min(76vw,540px)!important;height:clamp(190px,34vh,320px)!important;
+  max-height:38vh!important;margin:0!important;
+  transform:translate(-50%,-50%)!important;
+}
+#s2 .scene-inner>.photo-envelope.open{
+  transform:translate(-50%,-50%) translateY(8px) scale(1.015)!important;
+}
+#s2 .scene-inner>.hint{
+  position:absolute!important;left:16px!important;right:16px!important;
+  bottom:calc(env(safe-area-inset-bottom) + clamp(24px,8vh,72px))!important;
+  margin:0!important;text-align:center!important;
+}
+@media(max-width:700px){
+  #s2 .scene-inner>.eyebrow{top:calc(env(safe-area-inset-top) + 22px)!important}
+  #s2 .scene-inner>h2{
+    top:calc(env(safe-area-inset-top) + 62px)!important;
+    font-size:clamp(30px,8vw,40px)!important;
+  }
+  #s2 .scene-inner>.photo-envelope{
+    left:50%!important;top:50%!important;
+    width:min(88vw,410px)!important;height:clamp(165px,25vh,215px)!important;
+    max-height:27vh!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  #s2 .scene-inner>.photo-envelope.open{
+    transform:translate(-50%,-50%) translateY(7px) scale(1.015)!important;
+  }
+  #s2 .scene-inner>.hint{
+    bottom:calc(env(safe-area-inset-bottom) + 22px)!important;
+    font-size:clamp(13px,3.7vw,16px)!important;line-height:1.3!important;
+  }
+}
+@media(max-height:620px){
+  #s2 .scene-inner>h2{top:calc(env(safe-area-inset-top) + 48px)!important;font-size:clamp(26px,6vh,36px)!important}
+  #s2 .scene-inner>.photo-envelope{height:clamp(140px,34vh,190px)!important}
+  #s2 .scene-inner>.hint{bottom:calc(env(safe-area-inset-bottom) + 12px)!important}
+}
+
+/* Consistent, lighter photographic assets; the hero is loaded first. */
+#s1{
+ background-image:linear-gradient(90deg,rgba(8,6,7,.08),rgba(8,6,7,.58)),linear-gradient(0deg,rgba(5,4,5,.42),transparent 42%),url("https://images.unsplash.com/photo-1765127585995-153d3b278b1c?auto=format&fit=crop&w=2400&q=88")!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+#s2{
+ background-image:linear-gradient(180deg,rgba(9,7,10,.32),rgba(9,7,10,.62)),url("https://images.unsplash.com/photo-1741948924635-13a7ddbc6a05?auto=format&fit=crop&w=2200&q=85")!important;
+ background-size:cover!important;background-position:center 55%!important;background-repeat:no-repeat!important;
+}
+#s3{
+ background-image:linear-gradient(90deg,rgba(12,7,8,.28),rgba(12,7,8,.42)),url("https://images.unsplash.com/photo-1487035092507-28f5c8ba203e?auto=format&fit=crop&w=2200&q=85")!important;
+ background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;
+}
+#s4{
+ background-image:linear-gradient(180deg,rgba(10,6,8,.34),rgba(10,6,8,.52)),url("https://images.unsplash.com/photo-1608679142063-efb616b4dd81?auto=format&fit=crop&w=2200&q=85")!important;
+ background-size:cover!important;background-position:center 50%!important;background-repeat:no-repeat!important;
+}
+#s5{
+ background-image:linear-gradient(90deg,rgba(8,6,8,.12),rgba(8,6,8,.48)),url("https://images.unsplash.com/photo-1764175760874-0a0e363162af?auto=format&fit=crop&w=2200&q=85")!important;
+ background-size:cover!important;background-position:center 55%!important;background-repeat:no-repeat!important;
+}
+#s6{
+ background-image:linear-gradient(180deg,rgba(7,8,12,.20),rgba(7,8,12,.42)),url("https://images.unsplash.com/photo-1638985787285-46f05ff063f2?auto=format&fit=crop&w=2200&q=85")!important;
+ background-size:cover!important;background-position:center 55%!important;background-repeat:no-repeat!important;
+}
+#s3 .rose-photo{
+ background-image:url("https://images.unsplash.com/photo-1487035092507-28f5c8ba203e?auto=format&fit=crop&w=1800&q=88")!important;
+}
 </style>
 </head>
 <body>
@@ -1608,5 +1699,33 @@ function openGift(){
  setTimeout(()=>go(5),950);
 }
 
+</script>
+
+<script>
+/* Warm the next photographic scenes without delaying first paint. */
+(function(){
+ const sources=[
+  "https://images.unsplash.com/photo-1765127585995-153d3b278b1c?auto=format&fit=crop&w=2400&q=88",
+  "https://images.unsplash.com/photo-1741948924635-13a7ddbc6a05?auto=format&fit=crop&w=2200&q=85",
+  "https://images.unsplash.com/photo-1487035092507-28f5c8ba203e?auto=format&fit=crop&w=2200&q=85",
+  "https://images.unsplash.com/photo-1608679142063-efb616b4dd81?auto=format&fit=crop&w=2200&q=85",
+  "https://images.unsplash.com/photo-1764175760874-0a0e363162af?auto=format&fit=crop&w=2200&q=85",
+  "https://images.unsplash.com/photo-1638985787285-46f05ff063f2?auto=format&fit=crop&w=2200&q=85"
+ ];
+ const cache=new Set();
+ window.afinaWarmScene=function(n){
+  const url=sources[n-1];if(!url||cache.has(url))return;
+  cache.add(url);const img=new Image();img.decoding="async";img.src=url;
+ };
+ window.addEventListener("load",function(){
+  const warm=()=>{window.afinaWarmScene(2);};
+  if("requestIdleCallback" in window)requestIdleCallback(warm,{timeout:1800});
+  else setTimeout(warm,900);
+ });
+ const oldGo=window.go;
+ if(typeof oldGo==="function"){
+  window.go=function(n){window.afinaWarmScene(n);window.afinaWarmScene(n+1);return oldGo(n);};
+ }
+})();
 </script>
 </body></html>
