@@ -1306,6 +1306,97 @@ html,body{
 }
 @media(prefers-reduced-motion:reduce){#s6 .final-heart{animation:none!important}}
 
+
+/* Global navigation repair: every scene is a fixed, full-viewport layer.
+   Higher-specificity #s2/#s3 rules previously changed these two screens back
+   to position:relative, leaving them in the document flow below the snow. */
+html,body{
+  width:100%!important;height:100%!important;min-height:0!important;
+  margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;
+}
+body>.snow{
+  position:fixed!important;inset:0!important;z-index:30!important;
+  width:100vw!important;height:100dvh!important;pointer-events:none!important;
+}
+body>section.scene,
+body>section.scene#s1,
+body>section.scene#s2,
+body>section.scene#s3,
+body>section.scene#s4,
+body>section.scene#s5,
+body>section.scene#s6{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:100dvh!important;
+  margin:0!important;overflow:hidden!important;
+  background-repeat:no-repeat!important;background-attachment:scroll!important;
+}
+body>section.scene{z-index:0!important;visibility:hidden!important;pointer-events:none!important}
+body>section.scene.active{
+  z-index:20!important;visibility:visible!important;pointer-events:auto!important;
+}
+#s2,#s3{position:fixed!important;inset:0!important;height:100dvh!important;min-height:0!important}
+#s2 .scene-inner,#s3 .scene-inner,#s4 .scene-inner,#s5 .scene-inner,#s6 .scene-inner{
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  overflow:visible!important;
+}
+#s2 .scene-inner{
+  padding:clamp(10px,2.2vh,22px) 18px!important;
+  justify-content:center!important;gap:clamp(8px,1.5vh,16px)!important;
+}
+#s2 .photo-envelope{
+  flex:0 1 auto!important;height:clamp(165px,31vh,270px)!important;
+  max-height:34vh!important;margin:2px auto!important;
+}
+#s3 .scene-inner{
+  padding:clamp(8px,1.5vh,16px) 0!important;
+  justify-content:center!important;gap:clamp(8px,1.4vh,14px)!important;
+}
+#s3 .letter{
+  flex:0 1 auto!important;height:min(68vh,660px)!important;
+  min-height:0!important;max-height:68vh!important;
+}
+#s3 .scene-inner>.btn{flex:0 0 auto!important}
+#s4 .scene-inner,#s5 .scene-inner,#s6 .scene-inner{
+  justify-content:center!important;overflow:visible!important;
+}
+@media(max-width:700px){
+  #s2 .scene-inner{padding:10px 14px!important;gap:clamp(7px,1.2vh,12px)!important}
+  #s2 .scene-inner h2{font-size:clamp(29px,7.8vw,40px)!important;line-height:1.04!important}
+  #s2 .photo-envelope{
+    width:min(86vw,410px)!important;height:clamp(145px,25vh,205px)!important;
+    max-height:25vh!important;margin:0 auto!important;
+  }
+  #s2 .hint{font-size:clamp(13px,3.5vw,15px)!important;line-height:1.25!important}
+  #s3 .scene-inner{padding:6px 0!important;gap:7px!important}
+  #s3 .letter{
+    height:min(69vh,610px)!important;max-height:69vh!important;
+    grid-template-rows:clamp(92px,15vh,130px) minmax(0,1fr)!important;
+  }
+  #s3 .letter-copy{
+    padding:clamp(10px,1.7vh,16px) clamp(15px,4.5vw,22px)!important;
+    overflow:hidden!important;
+  }
+  #s3 .letter-copy h2{font-size:clamp(36px,9vw,49px)!important;margin-bottom:6px!important}
+  #s3 #letterText{font-size:clamp(13px,3.5vw,16px)!important;line-height:1.28!important}
+  #s3 #letterText p{margin-bottom:5px!important}
+  #s3 #letterText .letter-greeting{font-size:clamp(15px,4vw,18px)!important;margin-bottom:6px!important}
+  #s3 #letterText .signature{font-size:15px!important;margin-top:5px!important}
+  #s3 .scene-inner>.btn{min-height:40px!important;padding:9px 24px!important}
+  #s4 .scene-inner{padding:10px 12px!important}
+  #s5 .scene-inner{padding:8px 12px!important}
+  #s6 .scene-inner{padding:14px 12px!important}
+}
+@media(max-height:650px){
+  #s2 .scene-inner{gap:6px!important;padding:6px 12px!important}
+  #s2 .scene-inner h2{font-size:clamp(27px,6vh,36px)!important}
+  #s2 .photo-envelope{height:22vh!important;max-height:22vh!important}
+  #s3 .letter{height:64vh!important;max-height:64vh!important}
+  #s3 #letterText{font-size:13px!important;line-height:1.2!important}
+  #s4 .photo-gift{height:20vh!important;max-height:20vh!important}
+  #s5 .teddy{max-height:58vh!important}
+}
+
 </style>
 </head>
 <body>
@@ -1360,7 +1451,7 @@ html,body{
 
 <script>
 const snow=document.getElementById('snow');for(let i=0;i<75;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=.25+Math.random()*.7;f.style.width=f.style.height=(2+Math.random()*4)+'px';snow.appendChild(f)}
-function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));const next=document.getElementById('s'+n);next.classList.add('active');document.querySelectorAll('.scene').forEach(s=>{s.scrollTop=0});window.scrollTo(0,0);}
+function go(n){const scenes=document.querySelectorAll('body>section.scene');scenes.forEach(s=>{s.classList.remove('active');s.setAttribute('aria-hidden','true');s.scrollTop=0;});const next=document.getElementById('s'+n);if(!next)return;next.classList.add('active');next.setAttribute('aria-hidden','false');if(n===3)document.getElementById('letter')?.classList.add('show');window.scrollTo({top:0,left:0,behavior:'instant'});}
 const musicToggle=document.getElementById('musicToggle'),musicStatus=document.getElementById('musicStatus');
 let musicContext=null,musicMaster=null,musicTimer=null,musicStep=0,musicOn=false;
 const musicChords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
