@@ -96,19 +96,92 @@ html,body{background:var(--graphite);color:var(--paper)}
  .final-scene .heart{animation:none!important}
 }
 
+
+/* Reference recreation: midnight winter postcard, warm champagne light, burgundy details */
+:root{--ink:#160f10;--cream:#f4e6d0;--wine:#791c2c;--gold:#e6b979;--muted:#d9c4a8}
+html,body{background:#070608;color:#f5e8d6}
+.scene{background:#080709;padding:clamp(22px,4vw,54px);overflow-y:auto}
+.scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,rgba(151,65,39,.2),transparent 58%),linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.42));z-index:1}
+.scene-inner{width:min(100%,1080px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,24px);text-align:center;z-index:3}
+.hero{background:#080609}
+.hero:before{background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.55)),radial-gradient(ellipse at 50% 80%,rgba(182,93,42,.16),transparent 60%)}
+.hero .scene-inner>*{grid-column:auto}
+.hero h1{font:clamp(66px,11vw,116px)/.95 Parisienne,cursive;letter-spacing:0;color:#ffe4bd;text-shadow:0 0 24px #f4b76b88,0 4px 24px #000}
+.hero .sub{font:clamp(27px,4.7vw,43px)/1.1 'Cormorant Garamond',serif;color:#f1d8b8}
+.from{font:italic 20px 'Cormorant Garamond',serif;color:#f3dec4}
+.eyebrow{font:italic clamp(18px,3vw,27px) Parisienne,cursive;letter-spacing:.02em;text-transform:none;color:#f2d3ac}
+.btn{border:1px solid #f1bd7d;border-radius:999px;background:rgba(20,9,10,.78);color:#f8dfc0;padding:15px 28px;min-height:48px;font:500 15px 'Cormorant Garamond',serif;letter-spacing:.02em;text-transform:none;box-shadow:0 0 13px #e9a85b55,inset 0 0 12px #e9a85b16}
+.btn:hover{background:#67202b;color:#fff0d9;border-color:#ffe0a6;box-shadow:0 0 24px #f1b56c88;transform:translateY(-2px)}
+.envelope-scene{background:radial-gradient(ellipse at 50% 80%,#3b1b1b,#10090b 60%,#050506)}
+.envelope-scene .scene-inner h2,.gift-scene .scene-inner h2,.teddy-words h2,.final-scene h2{font:italic clamp(38px,6.6vw,76px)/1.03 Parisienne,cursive;color:#ffe1bd;text-shadow:0 2px 18px #d98b4d55;margin:0}
+.envelope{width:min(82vw,460px);height:clamp(220px,32vw,300px);margin:8px auto 0;filter:drop-shadow(0 16px 35px #000b);cursor:pointer}
+.env-back{background:linear-gradient(145deg,#f5dfbd,#b88b64 50%,#e8c9a1);border:1px solid #f9dfb9;box-shadow:inset 0 0 35px #87512c44}
+.env-front{background:linear-gradient(135deg,#e7c9a4,#f8e6c9 48%,#b98b65);filter:drop-shadow(0 2px 4px #4b211c55)}
+.env-flap{background:linear-gradient(145deg,#f8e5c7,#c99b70);filter:drop-shadow(0 3px 4px #4b211c66)}
+.seal{width:72px;height:72px;background:radial-gradient(circle at 35% 30%,#c33c4c,#6d1022 70%);border:2px solid #e3a65c;color:#ffe5c0;font:38px Parisienne;box-shadow:0 0 20px #f4b56c88}
+.env-ribbon{position:absolute;z-index:5;left:0;right:0;top:43%;height:34px;background:linear-gradient(180deg,#9d1c30,#4d0714 50%,#9e2033);box-shadow:0 4px 8px #2b0710aa;pointer-events:none;opacity:.95}
+.hint{font:italic 16px 'Cormorant Garamond',serif;letter-spacing:.02em;text-transform:none;color:#f3d9bb}
+.letter-scene{background:radial-gradient(ellipse at 30% 50%,#4a1b1d,#12090b 65%,#060506)}
+.letter{width:100%;max-width:980px;margin:0;padding:clamp(25px,4vw,54px);display:grid;grid-template-columns: minmax(180px, .85fr) minmax(0,1.3fr);gap:clamp(20px,4vw,50px);align-items:center;background:linear-gradient(125deg,#d9bd98,#f3e4cb 50%,#d4b28b);color:#2a1716;border:1px solid #f6dfbd;box-shadow:0 22px 65px #000a,inset 0 0 35px #8e603944;position:relative;opacity:1;transform:none}
+.letter:before{inset:10px;border:1px solid #a87b5b}
+.letter h2{font:italic clamp(32px,4.5vw,54px) Parisienne,cursive;color:#39161c;margin:0 0 16px}
+.letter p{font:italic clamp(17px,2.1vw,22px)/1.45 'Cormorant Garamond',serif;color:#2c1a18;margin:0 0 12px}
+.letter-copy{position:relative;z-index:1}
+.letter-roses{font-size:clamp(70px,12vw,130px);line-height:.9;filter:drop-shadow(0 6px 8px #5b151b66);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg)}
+.letter-roses span{font-size:.72em;margin-top:-.24em;margin-left:35px}
+.letter-roses small{font-size:.35em;color:#6b392b}
+.signature{font:italic 23px Parisienne,cursive!important;letter-spacing:0;text-transform:none;color:#4d2024;margin-top:18px!important}
+.gift-scene{background:radial-gradient(ellipse at 50% 80%,#4a1b20,#13090d 62%,#060506)}
+.gift{width:clamp(220px,30vw,310px);height:clamp(175px,24vw,220px);margin:16px auto;transform:none;filter:drop-shadow(0 22px 28px #000b)}
+.gift-base{width:100%;height:78%;background:linear-gradient(100deg,#4c0616,#a31d30 48%,#5a0719);border:2px solid #d5a35e;box-shadow:inset 0 0 24px #e7a65a22}
+.gift-lid{left:-5%;width:110%;height:27%;top:0;background:linear-gradient(100deg,#5b0a1a,#b72a3d 50%,#650d1f);border:2px solid #e4bd7d}
+.ribbon-v{left:44%;top:0;width:13%;height:100%;background:linear-gradient(90deg,#9a682e,#f2d08d 50%,#a16d36);box-shadow:0 0 10px #f6d79a66}
+.ribbon-h{top:48%;width:100%;height:15%;background:linear-gradient(180deg,#a16e36,#f3d392 50%,#a16e36)}
+.bow{top:-31px;left:34%;font-size:65px;color:#edce8f;text-shadow:0 2px 7px #5d351c}
+.gift-heart{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);font:clamp(40px,6vw,64px) Parisienne,cursive;color:#ffe0a8;text-shadow:0 0 20px #ffbd68}
+.teddy-scene{background:radial-gradient(ellipse at 30% 70%,#51201f,#12090b 68%,#050506)}
+.teddy-layout{width:min(100%,1000px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(22px,4vw,56px);align-items:center;text-align:center}
+.teddy{width:min(100%,430px);max-height:68vh;object-fit:contain;margin:0 auto;border-radius:0;box-shadow:none}
+.teddy-words{display:flex;flex-direction:column;align-items:center;gap:18px}
+.teddy-note{font:clamp(19px,2.5vw,26px)/1.5 'Cormorant Garamond',serif;color:#f4e2cc;max-width:440px}
+.teddy-love{font:italic clamp(25px,3.8vw,38px) Parisienne,cursive;color:#f4d4b1;margin:0}
+.final-scene{background:radial-gradient(ellipse at 50% 75%,#43201f,#100a0c 68%,#050506)}
+.final-scene h2{font-size:clamp(48px,8vw,88px)}
+.final-divider{font-size:34px;color:#e7bd7d;text-shadow:0 0 14px #f1b46c}
+.final-scene p{font:clamp(20px,3vw,28px)/1.45 'Cormorant Garamond',serif;color:#f2ddc4;max-width:620px}
+.final-heart{font-size:clamp(38px,6vw,58px);color:#c24b52;text-shadow:0 0 25px #e75a5f99;animation:heartbeat 1.8s ease-in-out infinite}
+.final-scene .hint{font:italic 18px Parisienne,cursive;color:#e6c49c}
+@media(max-width:650px){
+ .scene{padding:24px 18px}
+ .letter{grid-template-columns:1fr;gap:8px;padding:27px 25px}
+ .letter-roses{flex-direction:row;font-size:68px;transform:rotate(-4deg);margin:0 auto 6px}
+ .letter-roses span{margin:0 0 0 -12px}
+ .letter-roses small{display:none}
+ .letter p{font-size:18px;line-height:1.4}
+ .teddy-layout{grid-template-columns:1fr;gap:14px}
+ .teddy{width:min(65vw,270px);max-height:38vh}
+ .teddy-words{gap:10px}
+ .teddy-words h2{font-size:43px}
+ .gift{transform:scale(.88)}
+ .gift.open{transform:scale(.88) translateY(8px)}
+}
+@media(prefers-reduced-motion:reduce){.final-heart{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
 <section class="scene hero active" id="s1"><div class="sky"><canvas class="forest3d" id="forest3d" aria-hidden="true"></canvas><div class="moon"></div></div><div class="scene-inner"><div class="eyebrow">особенное поздравление</div><h1>Афине ♡</h1><p class="sub">С Новым годом!</p><p class="from">С любовью, Карен</p><button class="btn" onclick="go(2)">Открыть открытку</button></div></section>
-<section class="scene envelope-scene" id="s2"><div class="scene-inner"><div class="eyebrow">письмо для тебя</div><h2 style="font:clamp(36px,7vw,54px) Parisienne,cursive;color:#f2dfc1">От всего сердца…</h2><div class="envelope" id="envelope" onclick="openLetter()"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div></div><p class="hint" id="envHint">Нажми на конверт, чтобы открыть письмо</p><article class="letter hidden" id="letter"><span class="rose one">✿</span><span class="rose two">❀</span><h2>Моя любимая Афина!</h2><div id="letterText"><p>С Новым годом, моя родная! ❤️</p><p>Я хочу, чтобы в новом году ты чаще улыбалась, была по-настоящему счастлива и никогда не забывала, насколько ты особенная для меня.</p><p>Спасибо тебе за каждый момент, за твою улыбку и за то, что ты есть в моей жизни.</p><p>Я хочу встречать с тобой ещё много Новых годов, создавать воспоминания и делать тебя счастливой.</p><p>Я очень сильно тебя люблю!</p><p class="signature"><strong>Карен</strong></p></div></article><button class="btn hidden" id="toGift" style="margin-top:22px" onclick="go(3)">Продолжить</button></div></section>
-<section class="scene gift-scene" id="s3"><div class="scene-inner"><div class="eyebrow">и это ещё не всё</div><h2 style="font:clamp(35px,7vw,53px) Parisienne,cursive;color:#f4dfc4">А теперь для тебя есть ещё один подарок…</h2><div class="gift" id="gift" onclick="openGift()"><div class="gift-base"></div><div class="gift-lid"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow">♧</div></div><button class="btn" id="giftBtn" onclick="openGift()">Открыть подарок</button><div id="giftReveal" class="hidden"><img class="teddy" src="assets/afina_teddy.jpeg" alt="Плюшевый мишка — подарок для Афины" onerror="this.style.display='none';document.getElementById('teddyMissing').classList.remove('hidden')"><p id="teddyMissing" class="hint hidden">Здесь появится твой настоящий мишка ❤️</p><p class="gift-copy"><strong>Этот мишка теперь твой! ♡</strong><br>Пусть он напоминает тебе обо мне и согревает, даже когда меня нет рядом.<br>Люблю тебя, Афина! ❤️</p><button class="btn" style="margin-top:22px" onclick="go(4)">Продолжить</button></div></div></section>
-<section class="scene final-scene" id="s4"><div class="scene-inner"><div class="eyebrow">для самой любимой</div><div class="heart">♥</div><h2>С Новым годом, моя любовь! ♡</h2><p>Пусть этот год будет самым счастливым — вместе с тобой.<br><strong>Навсегда вместе ❤️</strong></p><div class="hint">Карен</div></div></section>
+<section class="scene envelope-scene" id="s2"><div class="scene-inner"><div class="eyebrow">для тебя с любовью</div><h2>Открываю для тебя… ♡</h2><div class="envelope" id="envelope" onclick="openLetter()"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♡</div><div class="env-ribbon"></div></div><p class="hint" id="envHint">Нажми на конверт, чтобы открыть письмо</p></div></section>
+<section class="scene letter-scene" id="s3"><div class="scene-inner"><article class="letter" id="letter"><div class="letter-roses" aria-hidden="true">🌹<span>🌹</span><span>🌹</span><small>✿</small></div><div class="letter-copy"><h2>Моя любимая Афина!</h2><div id="letterText"><p>С Новым годом, моя родная! ❤️</p><p>Я хочу, чтобы в новом году ты чаще улыбалась, была по-настоящему счастлива и никогда не забывала, насколько ты особенная для меня.</p><p>Спасибо тебе за каждый момент, за твою улыбку и за то, что ты есть в моей жизни.</p><p>Я хочу встречать с тобой ещё много Новых годов, создавать воспоминания и делать тебя счастливой.</p><p>Я очень сильно тебя люблю!</p><p class="signature">С любовью,<br><strong>Карен</strong> ♡</p></div></div></article><button class="btn" onclick="go(4)">Продолжить</button></div></section>
+<section class="scene gift-scene" id="s4"><div class="scene-inner"><div class="eyebrow">ещё один сюрприз</div><h2>А теперь для тебя<br>ещё один подарок… ♡</h2><div class="gift" id="gift" onclick="openGift()"><div class="gift-base"></div><div class="gift-lid"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow">♧</div><div class="gift-heart">♡</div></div><button class="btn" id="giftBtn" onclick="openGift()">Получить подарок ♡</button></div></section>
+<section class="scene teddy-scene" id="s5"><div class="scene-inner"><div class="teddy-layout"><img class="teddy" src="assets/afina_teddy.jpeg" alt="Плюшевый мишка — подарок для Афины" onerror="this.style.display='none';document.getElementById('teddyMissing').classList.remove('hidden')"><div class="teddy-words"><h2>Этот мишка<br>теперь твой ♡</h2><p id="teddyMissing" class="hint hidden">Здесь появится твой настоящий мишка</p><p class="teddy-note">Пусть он напоминает тебе обо мне и согревает, даже когда меня нет рядом.</p><p class="teddy-love">Я люблю тебя, Афина! ♡</p><button class="btn" onclick="go(6)">Продолжить</button></div></div></div></section>
+<section class="scene final-scene" id="s6"><div class="scene-inner"><div class="eyebrow">для самой любимой</div><h2>С Новым годом,<br>моя любовь! ♡</h2><div class="final-divider">✳</div><p>Пусть этот год будет самым счастливым — вместе с тобой. ♡</p><div class="final-heart">♥</div><div class="hint">Навсегда вместе · Карен</div></div></section>
 <script>
 const snow=document.getElementById('snow');for(let i=0;i<75;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=.25+Math.random()*.7;f.style.width=f.style.height=(2+Math.random()*4)+'px';snow.appendChild(f)}
 function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active')}
-function openLetter(){const e=document.getElementById('envelope');if(e.classList.contains('open'))return;e.classList.add('open');document.getElementById('envHint').classList.add('hidden');setTimeout(()=>{const l=document.getElementById('letter');l.classList.remove('hidden');requestAnimationFrame(()=>l.classList.add('show'));document.getElementById('toGift').classList.remove('hidden')},650)}
-function openGift(){const g=document.getElementById('gift');if(g.classList.contains('open'))return;g.classList.add('open');document.getElementById('giftBtn').classList.add('hidden');setTimeout(()=>document.getElementById('giftReveal').classList.remove('hidden'),550)}
+function openLetter(){const e=document.getElementById('envelope');if(e.classList.contains('open'))return;e.classList.add('open');document.getElementById('envHint').classList.add('hidden');setTimeout(()=>go(3),900)}
+function openGift(){const g=document.getElementById('gift');if(g.classList.contains('open'))return;g.classList.add('open');document.getElementById('giftBtn').classList.add('hidden');setTimeout(()=>go(5),850)}
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
