@@ -386,6 +386,28 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 }
 @media(prefers-reduced-motion:reduce){.scene{animation:none!important}}
 
+
+/* Quality correction: keep the original sprite's proportions instead of stretching each square panel wide. */
+.scene{
+  background-size:200% auto!important;
+  background-repeat:no-repeat!important;
+}
+#s1{background-position:0 calc((100svh - 100vw)/2)!important}
+#s2{background-position:-100vw calc((100svh - 100vw)/2)!important}
+#s3{background-position:0 calc((100svh - 100vw)/2 - 100vw)!important}
+#s4{background-position:-100vw calc((100svh - 100vw)/2 - 100vw)!important}
+#s5{background-position:0 calc((100svh - 100vw)/2 - 200vw)!important}
+#s6{background-position:-100vw calc((100svh - 100vw)/2 - 200vw)!important}
+@media(max-width:700px){
+ .scene{background-size:auto 300%!important}
+ #s1{background-position:calc((100vw - 66.6667svh)/2) 0!important}
+ #s2{background-position:calc((100vw - 66.6667svh)/2 - 66.6667svh) 0!important}
+ #s3{background-position:calc((100vw - 66.6667svh)/2) -100svh!important}
+ #s4{background-position:calc((100vw - 66.6667svh)/2 - 66.6667svh) -100svh!important}
+ #s5{background-position:calc((100vw - 66.6667svh)/2) -200svh!important}
+ #s6{background-position:calc((100vw - 66.6667svh)/2 - 66.6667svh) -200svh!important}
+}
+
 </style>
 </head>
 <body>
