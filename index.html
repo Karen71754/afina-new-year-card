@@ -167,19 +167,151 @@ html,body{background:#070608;color:#f5e8d6}
 }
 @media(prefers-reduced-motion:reduce){.final-heart{animation:none}}
 
+
+/* Six-scene reference layout: warm burgundy, antique paper and gold */
+:root{--night:#090608;--burgundy:#711a2b;--champagne:#e7c18c;--paper:#f0dfc5}
+.scene{background-color:var(--night);isolation:isolate}
+.scene:before{z-index:0;background:radial-gradient(ellipse at 50% 80%,#54221e55,transparent 58%),linear-gradient(180deg,#0504051c,#05040566)}
+.scene-inner{position:relative;z-index:2}
+.hero .sky{z-index:0}
+.hero .forest3d{filter:saturate(.88) contrast(1.08)}
+.hero .hero-layout{position:relative;z-index:3;width:min(100%,1220px);min-height:min(78vh,760px);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(20px,4vw,70px)}
+.hero-left{min-height:440px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.hero-left:before{content:"";position:absolute;bottom:8%;left:10%;width:78%;height:62%;background:radial-gradient(ellipse,#d59a4c26,transparent 65%);filter:blur(16px)}
+.hero-left:after{content:"";position:absolute;bottom:12%;left:23%;width:54%;height:68%;background:linear-gradient(150deg,#28402d,#12251d 68%,#0b1711);clip-path:polygon(50% 0,61% 16%,56% 16%,75% 37%,65% 35%,88% 60%,70% 57%,100% 84%,0 84%,30% 57%,12% 60%,35% 35%,25% 37%,44% 16%,39% 16%);filter:drop-shadow(0 10px 24px #000b)}
+.hero-left .tree-star{position:absolute;z-index:1;top:11%;left:48%;color:#f5d69c;font-size:30px;text-shadow:0 0 22px #f4c77c;transform:translateX(-50%)}
+.hero-gifts{position:absolute;z-index:2;bottom:8%;left:50%;transform:translateX(-50%);width:65%;height:74px}
+.hero-gifts i{position:absolute;bottom:0;width:58px;height:48px;background:linear-gradient(110deg,#5b0d1d,#a92c3b 50%,#64101e);border:1px solid #d5ac6d;box-shadow:0 8px 18px #0008}
+.hero-gifts i:before{content:"";position:absolute;left:45%;height:100%;width:9px;background:#d9b779}
+.hero-gifts i:nth-child(1){left:8%;height:40px}
+.hero-gifts i:nth-child(2){left:37%;width:72px;height:60px}
+.hero-gifts i:nth-child(3){right:3%;height:34px;width:50px}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:clamp(13px,2.4vh,24px);padding:30px 0}
+.hero-copy .eyebrow{margin:0}
+.hero-copy h1{font:clamp(66px,8.5vw,112px)/.92 Parisienne,cursive;margin:0;color:#ffe4c1;text-shadow:0 0 24px #f4b76b88,0 4px 24px #000}
+.hero-copy .sub{font:clamp(31px,4vw,48px)/1.08 'Cormorant Garamond',serif;color:#f1d8b8;margin:0}
+.hero-copy .from{font:italic 21px 'Cormorant Garamond',serif;margin:0 0 10px}
+.music-toggle{position:absolute;z-index:5;right:max(22px,env(safe-area-inset-right));top:max(22px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;border:1px solid #d9b47b;background:#1a0c0dc9;color:#f5d8aa;font-size:23px;cursor:pointer;box-shadow:0 0 18px #d49a4b33;transition:.25s}
+.music-toggle:hover,.music-toggle.playing{background:#762033;box-shadow:0 0 24px #edb56b88}
+.music-status{position:absolute;right:22px;top:76px;z-index:5;color:#f1d8b8;font:12px 'Cormorant Garamond',serif}
+.letter-scene{background:radial-gradient(ellipse at 30% 60%,#4a1b1d,#12090b 65%,#060506)}
+.letter{grid-template-columns:minmax(210px,.88fr) minmax(0,1.12fr);max-width:1040px;gap:clamp(22px,4vw,58px);min-height:500px}
+.letter-roses{display:block;width:100%;max-width:360px;filter:drop-shadow(0 12px 12px #50111b66);transform:none}
+.letter-roses svg{width:100%;height:auto;display:block}
+.letter-copy{padding:10px 4px}
+.letter-copy h2{font:italic clamp(40px,5vw,58px) Parisienne,cursive}
+.letter-greeting{font-size:clamp(21px,2.5vw,27px)!important;color:#641e2a}
+.letter p{font-size:clamp(18px,2vw,22px);line-height:1.55}
+.letter .signature{font:italic 25px Parisienne,cursive!important;letter-spacing:0;text-transform:none}
+.gift-scene{background:radial-gradient(ellipse at 50% 75%,#4a1b20,#13090d 62%,#060506)}
+.gift{width:clamp(240px,32vw,340px);height:clamp(190px,25vw,250px)}
+.gift-base{background:linear-gradient(100deg,#4c0616,#a31d30 48%,#5a0719);border-color:#d5a35e}
+.gift-lid{background:linear-gradient(100deg,#5b0a1a,#b72a3d 50%,#650d1f);border-color:#e4bd7d}
+.ribbon-v,.ribbon-h{background:linear-gradient(90deg,#9a682e,#f2d08d 50%,#a16d36)}
+.bow{font-size:68px;color:#edce8f;text-shadow:0 2px 7px #5d351c}
+.final-scene{background:#090608}
+.final-winter{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#11141d 0%,#25202a 52%,#e0d9d2 53%,#f0e9df 100%)}
+.final-winter:before{content:"";position:absolute;inset:42% -10% 0;background:#f1e9df;clip-path:polygon(0 20%,18% 0,34% 15%,52% 2%,72% 17%,88% 0,100% 15%,100% 100%,0 100%)}
+.final-winter:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#f7d8a322,transparent 48%),linear-gradient(180deg,#05070a22,#09060877)}
+.final-cabin{position:absolute;z-index:1;left:50%;bottom:27%;width:170px;height:100px;transform:translateX(-50%);background:#493329;box-shadow:0 0 50px #ffc77b66}
+.final-cabin:before{content:"";position:absolute;left:-18px;top:-52px;border-left:103px solid transparent;border-right:103px solid transparent;border-bottom:58px solid #30272a}
+.final-cabin span{position:absolute;left:25px;top:25px;width:34px;height:42px;background:#ffc879;box-shadow:0 0 24px #ffbd66}
+.final-cabin i{position:absolute;right:24px;top:25px;width:34px;height:42px;background:#ffc879;box-shadow:0 0 24px #ffbd66}
+.final-snow-heart{position:absolute;z-index:2;left:50%;bottom:10%;transform:translateX(-50%);font-size:clamp(90px,18vw,180px);color:#fff7ed;text-shadow:0 0 20px #f6c982,0 0 60px #fff;filter:drop-shadow(0 0 24px #e6b56c)}
+.final-scene .scene-inner{z-index:3;text-shadow:0 2px 16px #000b}
+.final-scene h2{color:#ffe7c8}
+.final-scene p{color:#f6e8d8}
+.final-scene .hint{color:#f4d8b2}
+@media(max-width:680px){
+ .hero .hero-layout{min-height:78vh;grid-template-columns:1fr;grid-template-rows:minmax(180px,36vh) auto;gap:0;align-content:center}
+ .hero-left{min-height:0;height:36vh}
+ .hero-left:after{bottom:8%;height:92%;width:50%;left:25%}
+ .hero-gifts{bottom:0;width:60%}
+ .hero-copy{align-items:center;text-align:center;padding:8px 0 22px;gap:12px}
+ .hero-copy h1{font-size:clamp(62px,17vw,88px)}
+ .hero-copy .sub{font-size:clamp(31px,9vw,42px)}
+ .hero-copy .from{font-size:19px}
+ .music-toggle{width:43px;height:43px}
+ .letter{grid-template-columns:1fr;gap:12px;padding:27px 25px}
+ .letter-roses{max-width:220px;margin:-6px auto 0}
+ .letter-copy{padding:0}
+ .letter-copy h2{font-size:43px}
+ .letter p{font-size:18px;line-height:1.43}
+ .final-cabin{bottom:23%;transform:translateX(-50%) scale(.78)}
+ .final-snow-heart{bottom:7%}
+}
+@media(prefers-reduced-motion:reduce){.music-toggle{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<section class="scene hero active" id="s1"><div class="sky"><canvas class="forest3d" id="forest3d" aria-hidden="true"></canvas><div class="moon"></div></div><div class="scene-inner"><div class="eyebrow">особенное поздравление</div><h1>Афине ♡</h1><p class="sub">С Новым годом!</p><p class="from">С любовью, Карен</p><button class="btn" onclick="go(2)">Открыть открытку</button></div></section>
+<section class="scene hero active" id="s1">
+  <div class="sky"><canvas class="forest3d" id="forest3d" aria-hidden="true"></canvas><div class="moon"></div></div>
+  <div class="hero-layout">
+    <div class="hero-left" aria-hidden="true"><div class="tree-star">✦</div><div class="hero-gifts"><i></i><i></i><i></i></div></div>
+    <div class="hero-copy">
+      <div class="eyebrow">особенное поздравление</div>
+      <h1>Афине ♡</h1><p class="sub">С Новым годом!</p>
+      <p class="from">С любовью от Карена ♡</p>
+      <button class="btn" onclick="go(2)">Открыть открытку</button>
+    </div>
+  </div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Управление музыкой" title="Музыка"><span>♫</span></button>
+  <audio id="cardMusic" loop preload="none" src="assets/new-year-music.mp3"></audio>
+  <p class="music-status" id="musicStatus" aria-live="polite"></p>
+</section>
 <section class="scene envelope-scene" id="s2"><div class="scene-inner"><div class="eyebrow">для тебя с любовью</div><h2>Открываю для тебя… ♡</h2><div class="envelope" id="envelope" onclick="openLetter()"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♡</div><div class="env-ribbon"></div></div><p class="hint" id="envHint">Нажми на конверт, чтобы открыть письмо</p></div></section>
-<section class="scene letter-scene" id="s3"><div class="scene-inner"><article class="letter" id="letter"><div class="letter-roses" aria-hidden="true">🌹<span>🌹</span><span>🌹</span><small>✿</small></div><div class="letter-copy"><h2>Моя любимая Афина!</h2><div id="letterText"><p>С Новым годом, моя родная! ❤️</p><p>Я хочу, чтобы в новом году ты чаще улыбалась, была по-настоящему счастлива и никогда не забывала, насколько ты особенная для меня.</p><p>Спасибо тебе за каждый момент, за твою улыбку и за то, что ты есть в моей жизни.</p><p>Я хочу встречать с тобой ещё много Новых годов, создавать воспоминания и делать тебя счастливой.</p><p>Я очень сильно тебя люблю!</p><p class="signature">С любовью,<br><strong>Карен</strong> ♡</p></div></div></article><button class="btn" onclick="go(4)">Продолжить</button></div></section>
+<section class="scene letter-scene" id="s3">
+  <div class="scene-inner">
+    <article class="letter" id="letter">
+      <div class="letter-roses" aria-label="Букет красных роз">
+        <svg viewBox="0 0 360 420" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="rosePetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b83a43"/><stop offset=".55" stop-color="#761b2a"/><stop offset="1" stop-color="#3d101b"/></linearGradient>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58734a"/><stop offset="1" stop-color="#1d3828"/></linearGradient>
+          </defs>
+          <g fill="none" stroke="#355238" stroke-width="7" stroke-linecap="round"><path d="M175 178L142 385M183 170L214 385M155 194L90 370M205 190L275 365M180 190L177 398"/></g>
+          <g fill="url(#leaf)"><path d="M145 275Q65 220 65 290Q100 330 145 275"/><path d="M205 270Q290 208 293 278Q250 323 205 270"/><path d="M124 330Q45 290 58 352Q93 379 124 330"/><path d="M230 326Q310 285 301 348Q267 380 230 326"/></g>
+          <g fill="url(#rosePetal)" stroke="#d17a6d" stroke-width="2">
+            <g transform="translate(95 92)"><path d="M0 25C-42-10-10-50 18-25C43-60 83-20 47 12C75 48 24 74 0 45C-30 70-65 30-35 5Z"/><path d="M0 20C-15-8 9-27 27-9C48 11 19 43 0 20Z" fill="#4a111e"/></g>
+            <g transform="translate(185 52) scale(1.12)"><path d="M0 25C-42-10-10-50 18-25C43-60 83-20 47 12C75 48 24 74 0 45C-30 70-65 30-35 5Z"/><path d="M0 20C-15-8 9-27 27-9C48 11 19 43 0 20Z" fill="#4a111e"/></g>
+            <g transform="translate(265 112) scale(.92)"><path d="M0 25C-42-10-10-50 18-25C43-60 83-20 47 12C75 48 24 74 0 45C-30 70-65 30-35 5Z"/><path d="M0 20C-15-8 9-27 27-9C48 11 19 43 0 20Z" fill="#4a111e"/></g>
+          </g>
+          <path d="M95 340Q180 385 270 340L251 398Q180 430 113 397Z" fill="#8d1d30" stroke="#d8ae78" stroke-width="5"/>
+          <path d="M180 382Q125 340 112 380Q125 420 180 382Q232 337 252 378Q245 419 180 382Z" fill="#a62b3e" stroke="#e0b87f" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="letter-copy">
+        <h2>Афина ♡</h2>
+        <div id="letterText">
+          <p class="letter-greeting">С Новым годом, моя любимая!</p>
+          <p>Спасибо тебе за твою улыбку, поддержку, за то, что ты рядом. Ты делаешь мою жизнь лучше, и я бесконечно ценю тебя.</p>
+          <p>Желаю тебе крепкого здоровья, огромного счастья и исполнения мечт. Я всегда рядом. ♡</p>
+          <p class="signature">С любовью,<br>Карен ♡</p>
+        </div>
+      </div>
+    </article>
+    <button class="btn" onclick="go(4)">Продолжить</button>
+  </div>
+</section>
 <section class="scene gift-scene" id="s4"><div class="scene-inner"><div class="eyebrow">ещё один сюрприз</div><h2>А теперь для тебя<br>ещё один подарок… ♡</h2><div class="gift" id="gift" onclick="openGift()"><div class="gift-base"></div><div class="gift-lid"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow">♧</div><div class="gift-heart">♡</div></div><button class="btn" id="giftBtn" onclick="openGift()">Получить подарок ♡</button></div></section>
 <section class="scene teddy-scene" id="s5"><div class="scene-inner"><div class="teddy-layout"><img class="teddy" src="assets/afina_teddy.jpeg" alt="Плюшевый мишка — подарок для Афины" onerror="this.style.display='none';document.getElementById('teddyMissing').classList.remove('hidden')"><div class="teddy-words"><h2>Этот мишка<br>теперь твой ♡</h2><p id="teddyMissing" class="hint hidden">Здесь появится твой настоящий мишка</p><p class="teddy-note">Пусть он напоминает тебе обо мне и согревает, даже когда меня нет рядом.</p><p class="teddy-love">Я люблю тебя, Афина! ♡</p><button class="btn" onclick="go(6)">Продолжить</button></div></div></div></section>
-<section class="scene final-scene" id="s6"><div class="scene-inner"><div class="eyebrow">для самой любимой</div><h2>С Новым годом,<br>моя любовь! ♡</h2><div class="final-divider">✳</div><p>Пусть этот год будет самым счастливым — вместе с тобой. ♡</p><div class="final-heart">♥</div><div class="hint">Навсегда вместе · Карен</div></div></section>
+<section class="scene final-scene" id="s6">
+  <div class="final-winter" aria-hidden="true"><div class="final-cabin"><span></span><i></i></div><div class="final-snow-heart">♥</div></div>
+  <div class="scene-inner">
+    <div class="eyebrow">для самой любимой</div>
+    <h2>С Новым годом,<br>моя любовь! ♡</h2>
+    <p>Пусть этот год будет самым счастливым — вместе с тобой. ♡</p>
+    <div class="final-heart">♥</div>
+    <div class="hint">Навсегда вместе · Карен</div>
+  </div>
+</section>
 <script>
 const snow=document.getElementById('snow');for(let i=0;i<75;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=.25+Math.random()*.7;f.style.width=f.style.height=(2+Math.random()*4)+'px';snow.appendChild(f)}
-function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active')}
+function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+const music=document.getElementById('cardMusic'),musicToggle=document.getElementById('musicToggle'),musicStatus=document.getElementById('musicStatus');
+musicToggle.addEventListener('click',async()=>{try{if(music.paused){await music.play();musicToggle.classList.add('playing');musicToggle.setAttribute('aria-label','Выключить музыку');musicStatus.textContent='Музыка включена'}else{music.pause();musicToggle.classList.remove('playing');musicToggle.setAttribute('aria-label','Включить музыку');musicStatus.textContent='Музыка выключена'}}catch(e){musicStatus.textContent='Добавь аудиофайл assets/new-year-music.mp3';}});
 function openLetter(){const e=document.getElementById('envelope');if(e.classList.contains('open'))return;e.classList.add('open');document.getElementById('envHint').classList.add('hidden');setTimeout(()=>go(3),900)}
 function openGift(){const g=document.getElementById('gift');if(g.classList.contains('open'))return;g.classList.add('open');document.getElementById('giftBtn').classList.add('hidden');setTimeout(()=>go(5),850)}
 </script>
