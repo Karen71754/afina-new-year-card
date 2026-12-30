@@ -430,6 +430,89 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
  #s2,#s3,#s4,#s5,#s6{background-position:center!important}
 }
 
+
+/* Restore the interactive envelope and gift over the new photographic backdrops */
+#s2 .photo-envelope{
+  position:relative!important;display:block!important;isolation:isolate;
+  width:min(82vw,460px)!important;height:clamp(220px,32vw,300px)!important;
+  aspect-ratio:auto!important;margin:20px auto 24px!important;
+  background:linear-gradient(145deg,#f6e4c9 0%,#d8b58d 48%,#f0d8b5 100%)!important;
+  border:1px solid rgba(255,230,194,.85)!important;border-radius:9px!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.48),inset 0 0 28px rgba(111,62,35,.2)!important;
+  overflow:visible!important;filter:drop-shadow(0 12px 22px rgba(0,0,0,.28))!important;
+}
+#s2 .photo-envelope:before{
+  content:"";position:absolute;inset:0;z-index:2;border-radius:8px;
+  background:linear-gradient(145deg,transparent 49.5%,rgba(126,76,49,.22) 50%,transparent 50.7%),
+             linear-gradient(215deg,transparent 49.5%,rgba(126,76,49,.2) 50%,transparent 50.7%),
+             linear-gradient(180deg,transparent 58%,rgba(255,245,226,.35));
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+#s2 .photo-envelope:after{
+  content:"♡";position:absolute;z-index:4;left:50%;top:49%;
+  width:68px;height:68px;display:grid;place-items:center;transform:translate(-50%,-50%);
+  border-radius:50%;border:2px solid #e9c88e;
+  color:#ffe8c5;background:radial-gradient(circle at 35% 28%,#b94755,#74182a 72%);
+  box-shadow:0 4px 16px #3a1018aa,0 0 18px #f0c17a55;
+  font:36px Parisienne,cursive;transition:opacity .35s,transform .5s;
+}
+#s2 .photo-envelope .photo-hint{display:block!important;position:absolute;inset:auto 0 12px!important;z-index:5;
+  font:italic 14px 'Cormorant Garamond',serif!important;color:#704638!important;
+  text-shadow:none!important;letter-spacing:.04em}
+#s2 .photo-envelope.open:after{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+#s2 .photo-envelope.open{transform:translateY(-5px) scale(1.025)!important}
+#s2 .photo-envelope.open:before{transform:perspective(600px) rotateX(18deg);transform-origin:top;transition:transform .7s}
+#s2 .hint{color:#f0d8b8!important;text-shadow:0 2px 12px #000}
+#s4 .photo-gift{
+  position:relative!important;display:block!important;isolation:isolate;
+  width:min(76vw,430px)!important;height:clamp(190px,28vw,250px)!important;
+  aspect-ratio:auto!important;margin:26px auto 30px!important;
+  background:linear-gradient(90deg,#760d22 0%,#a91f36 45%,#6e0d20 100%)!important;
+  border:2px solid #dfb66f!important;border-radius:5px!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.5),inset 0 0 30px rgba(255,205,120,.12)!important;
+  overflow:visible!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.32))!important;
+  transform:none!important;transition:transform .65s ease,filter .65s ease!important;
+}
+#s4 .photo-gift:before{
+  content:"";position:absolute;left:-4%;top:-16%;width:108%;height:30%;z-index:3;
+  border:2px solid #edcf91;border-radius:5px;
+  background:linear-gradient(180deg,#c0394c,#8d142a 55%,#650b1b);
+  box-shadow:0 7px 12px #0005;transform-origin:15% 100%;
+  transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+#s4 .photo-gift:after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent 42%,#a97939 42%,#f3d694 49%,#e4bf7c 55%,#96652e 58%,transparent 58%),
+             linear-gradient(180deg,transparent 43%,#a97939 43%,#f2d18e 50%,#a97939 57%,transparent 57%);
+  filter:drop-shadow(0 0 5px #f1d18a55);
+}
+#s4 .photo-gift .photo-hint{display:block!important;position:absolute;z-index:4;top:-43px;bottom:auto;left:50%;transform:translateX(-50%);
+  width:95px;height:62px;font-size:0!important;text-shadow:none!important}
+#s4 .photo-gift .photo-hint:before,#s4 .photo-gift .photo-hint:after{
+  content:"";position:absolute;top:12px;width:39px;height:30px;border:5px solid #edcf91;
+  border-radius:80% 80% 18% 80%;box-shadow:0 2px 7px #0005
+}
+#s4 .photo-gift .photo-hint:before{left:8px;transform:rotate(28deg)}
+#s4 .photo-gift .photo-hint:after{right:8px;transform:scaleX(-1) rotate(28deg)}
+#s4 .photo-gift.open:before{transform:translate(22px,-62px) rotate(12deg)}
+#s4 .photo-gift.open{transform:translateY(8px) scale(1.025)!important;filter:brightness(1.1)!important}
+#s4 .gift-scene .scene-inner{background:rgba(8,6,8,.25)!important;backdrop-filter:blur(1px)!important}
+#s4 #giftBtn{position:relative;z-index:5}
+#s3 .letter-roses{display:block!important}
+#s3 .rose-photo{display:block!important;min-height:220px}
+#s6 .final-scene p,#s6 p{
+  color:#e8c99f!important;text-shadow:0 2px 14px rgba(0,0,0,.78);
+}
+#s6 .scene-inner{background:rgba(8,7,9,.18)!important;backdrop-filter:blur(0)!important}
+#s6 .final-heart{color:#e8b5a9!important}
+@media(max-width:700px){
+ #s2 .photo-envelope{width:min(86vw,390px)!important;height:220px!important;margin:14px auto 18px!important}
+ #s4 .photo-gift{width:min(78vw,350px)!important;height:190px!important;margin:20px auto 24px!important}
+ #s4 .photo-gift.open:before{transform:translate(14px,-48px) rotate(12deg)}
+ #s3 .letter-roses{display:none!important}
+ #s6 p{color:#e8c99f!important}
+}
+
 </style>
 </head>
 <body>
