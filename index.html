@@ -287,7 +287,7 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 .photo-envelope.open{transform:scale(1.035) rotate(-1deg);filter:brightness(1.12)}
 .photo-envelope .env-back,.photo-envelope .env-front,.photo-envelope .env-flap,.photo-envelope .seal,.photo-envelope .env-ribbon{display:none!important}
 .letter-roses{width:100%;max-width:400px;filter:drop-shadow(0 18px 26px #260b0c88);border-radius:12px;overflow:hidden}
-.rose-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:0 50%;border-radius:12px;animation:photo-breathe 28s ease-in-out infinite alternate}
+.rose-photo{display:block;width:100%;aspect-ratio:1/1;background-image:url('assets/afina-scenes.webp');background-repeat:no-repeat;background-size:200% 300%;background-position:0 50%;border-radius:12px;animation:photo-breathe 28s ease-in-out infinite alternate}
 .photo-gift{width:min(76vw,430px);height:auto;aspect-ratio:1/1;margin:12px auto 20px;background-image:url('assets/afina-scenes.webp');background-size:200% 300%;background-position:100% 50%;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #0009;filter:none;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
 .photo-gift .gift-base,.photo-gift .gift-lid,.photo-gift .ribbon-v,.photo-gift .ribbon-h,.photo-gift .bow,.photo-gift .gift-heart{display:none!important}
 .photo-gift.open{transform:translateY(-8px) scale(1.035);filter:brightness(1.12)}
@@ -334,7 +334,7 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
   <div class="scene-inner">
     <article class="letter" id="letter">
       <div class="letter-roses" id="s3-roses" aria-label="Объёмный букет красных роз">
-        <img class="rose-photo" src="assets/afina-scenes.webp" alt="Букет алых роз" loading="eager">
+        <div class="rose-photo" role="img" aria-label="Букет алых роз"></div>
       </div>
       <div class="letter-copy">
         <h2>Афина ♡</h2>
