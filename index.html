@@ -552,6 +552,128 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
  #s2,#s3,#s4,#s5,#s6{background-position:center!important}
 }
 
+
+/* Page 1 — refined cinematic Christmas hero */
+#s1{
+  background:#100d0e!important;
+  background-image:radial-gradient(ellipse at 18% 52%,rgba(104,55,35,.24),transparent 44%),linear-gradient(115deg,#171113 0%,#100d0f 58%,#09090b 100%)!important;
+}
+#s1:before{
+  background:linear-gradient(90deg,rgba(8,7,9,.02) 0%,rgba(8,7,9,.06) 42%,rgba(8,7,9,.26) 100%),linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.3))!important;
+}
+#s1 .hero-layout{
+  width:min(100%,1320px)!important;
+  min-height:calc(100svh - 2 * clamp(22px,4vw,54px))!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr)!important;
+  grid-template-rows:1fr!important;
+  gap:clamp(34px,6vw,92px)!important;
+  align-items:center!important;
+}
+#s1 .hero-left{
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;height:min(78svh,790px)!important;min-height:520px!important;
+  margin:0!important;border-radius:5px 5px 70px 5px!important;
+  overflow:hidden!important;
+  background-image:linear-gradient(180deg,rgba(8,7,9,.02),rgba(8,7,9,.08) 58%,rgba(8,7,9,.48)),url("https://images.unsplash.com/photo-1765127585995-153d3b278b1c?auto=format&fit=crop&w=2600&q=92")!important;
+  background-size:cover!important;background-position:center 48%!important;
+  border:1px solid rgba(232,197,138,.22)!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.42)!important;
+  animation:none!important;
+}
+#s1 .hero-left:after{
+  content:"";position:absolute!important;inset:auto 0 0!important;height:32%!important;width:auto!important;left:0!important;bottom:0!important;
+  background:linear-gradient(0deg,rgba(8,7,9,.48),transparent)!important;clip-path:none!important;
+}
+#s1 .hero-copy{
+  grid-column:2!important;grid-row:1!important;
+  align-items:flex-start!important;text-align:left!important;
+  width:100%!important;max-width:590px!important;margin:0!important;
+  padding:clamp(12px,2vw,26px) 0!important;gap:clamp(15px,2.6vh,25px)!important;
+  background:none!important;border:0!important;backdrop-filter:none!important;
+}
+#s1 .hero-copy .eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font:500 11px/1.4 Manrope,sans-serif!important;letter-spacing:.2em!important;
+  text-transform:uppercase!important;color:#d7b98e!important;margin:0!important;
+}
+#s1 .hero-copy .eyebrow:before{content:"";display:block;width:34px;height:1px;background:#c5a16e}
+#s1 .hero-copy h1{
+  font:400 clamp(76px,9.2vw,128px)/.9 Parisienne,cursive!important;
+  letter-spacing:0!important;color:#f7e7d0!important;
+  text-shadow:0 5px 30px rgba(0,0,0,.42)!important;margin:0!important;
+}
+#s1 .hero-copy .sub{
+  font:400 clamp(34px,4.4vw,56px)/1.02 'Cormorant Garamond',serif!important;
+  letter-spacing:-.025em!important;color:#e6c99f!important;margin:0!important;
+}
+#s1 .hero-copy .from{
+  font:italic 22px/1.4 'Cormorant Garamond',serif!important;
+  color:#d9c9b6!important;letter-spacing:.015em!important;margin:0 0 8px!important;
+}
+#s1 .hero-copy .btn{
+  justify-self:start!important;align-self:flex-start!important;
+  min-height:56px!important;padding:16px 34px!important;
+  border:1px solid #d3b27d!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#8a3440,#541d28)!important;
+  color:#fff0dc!important;font:500 16px 'Cormorant Garamond',serif!important;
+  letter-spacing:.035em!important;text-transform:none!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.12)!important;
+}
+#s1 .hero-copy .btn:hover{
+  background:linear-gradient(135deg,#a74650,#702532)!important;
+  border-color:#f0d5a5!important;transform:translateY(-3px)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.32),0 0 22px rgba(218,171,111,.16)!important;
+}
+#s1 .music-toggle{
+  width:48px!important;height:48px!important;right:max(28px,env(safe-area-inset-right))!important;
+  top:max(26px,env(safe-area-inset-top))!important;
+  border:1px solid rgba(222,190,143,.68)!important;
+  background:rgba(20,14,15,.78)!important;color:#f1d8b7!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;backdrop-filter:blur(8px);
+}
+#s1 .music-toggle:hover,#s1 .music-toggle.playing{
+  background:#762b38!important;border-color:#e6c18b!important;box-shadow:0 0 18px rgba(218,171,111,.2)!important;
+}
+#s1 .music-status{right:28px!important;top:82px!important;color:#e5d1b5!important}
+#s1 .sky .moon{opacity:.3;right:8%;top:13%;width:72px;height:72px;box-shadow:0 0 55px rgba(232,217,174,.22)}
+#s1 .snow{z-index:2}
+@media(max-width:700px){
+  #s1{padding:18px 17px!important}
+  #s1 .hero-layout{
+    min-height:calc(100svh - 36px)!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(250px,39svh) auto!important;
+    gap:clamp(13px,2.5vh,22px)!important;align-content:center!important;
+  }
+  #s1 .hero-left{
+    grid-column:1!important;grid-row:1!important;
+    height:39svh!important;min-height:250px!important;max-height:390px!important;
+    width:100%!important;max-width:520px!important;margin:0 auto!important;
+    border-radius:4px 4px 46px 4px!important;background-position:center 43%!important;
+  }
+  #s1 .hero-copy{
+    grid-column:1!important;grid-row:2!important;
+    align-items:center!important;text-align:center!important;
+    gap:clamp(9px,1.8vh,15px)!important;padding:0 8px 10px!important;
+    max-width:100%!important;
+  }
+  #s1 .hero-copy .eyebrow{font-size:9px!important;letter-spacing:.17em!important}
+  #s1 .hero-copy .eyebrow:before{width:22px}
+  #s1 .hero-copy h1{font-size:clamp(62px,16vw,88px)!important}
+  #s1 .hero-copy .sub{font-size:clamp(31px,8.5vw,43px)!important}
+  #s1 .hero-copy .from{font-size:19px!important;margin-bottom:2px!important}
+  #s1 .hero-copy .btn{align-self:center!important;min-height:51px!important;padding:14px 28px!important;font-size:15px!important}
+  #s1 .music-toggle{width:42px!important;height:42px!important;right:20px!important;top:20px!important}
+  #s1 .music-status{right:20px!important;top:68px!important;font-size:11px!important}
+}
+@media(max-height:720px) and (min-width:701px){
+  #s1 .hero-left{height:72svh!important;min-height:0!important}
+  #s1 .hero-layout{min-height:calc(100svh - 44px)!important}
+  #s1 .hero-copy{gap:13px!important}
+  #s1 .hero-copy h1{font-size:clamp(68px,7.5vw,100px)!important}
+}
+
 </style>
 </head>
 <body>
