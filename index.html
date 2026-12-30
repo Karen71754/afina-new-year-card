@@ -256,7 +256,7 @@ html,body{background:#070608;color:#f5e8d6}
 #s2 .envelope .env-back,#s2 .envelope .env-front,#s2 .envelope .env-flap,#s2 .envelope .seal,#s2 .envelope .env-ribbon{opacity:0}
 #s2 .envelope{width:min(82vw,470px);height:300px}
 #s3 .letter{position:relative;z-index:3;background:rgba(241,228,207,.96);backdrop-filter:blur(8px)}
-#s3 .letter-roses{visibility:hidden}
+#s3 .letter-roses{visibility:visible;position:relative;min-height:320px;overflow:visible}#s3 .letter-roses svg{display:none}
 #s3 .letter{grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr)}
 #s4 .gift{opacity:.02;position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:4;pointer-events:auto}
 #s4 .gift.open{transform:translate(-50%,-50%)}
@@ -271,7 +271,7 @@ html,body{background:#070608;color:#f5e8d6}
  .hero .hero-layout{grid-template-rows:32vh auto}
  #s2 .envelope{width:88vw;height:235px;top:51%}
  #s3 .letter{grid-template-columns:1fr}
- #s3 .letter-roses{display:none}
+ #s3 .letter-roses{display:block;min-height:220px}
  #s5 .teddy{width:min(72vw,310px);max-height:42vh}
 }
 @media(prefers-reduced-motion:reduce){.cinema3d{opacity:.95}}
@@ -299,7 +299,7 @@ html,body{background:#070608;color:#f5e8d6}
 <section class="scene letter-scene" id="s3">
   <div class="scene-inner">
     <article class="letter" id="letter">
-      <div class="letter-roses" aria-label="Букет красных роз">
+      <div class="letter-roses" id="s3-roses" aria-label="Объёмный букет красных роз">
         <svg viewBox="0 0 360 420" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="rosePetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b83a43"/><stop offset=".55" stop-color="#761b2a"/><stop offset="1" stop-color="#3d101b"/></linearGradient>
@@ -515,7 +515,7 @@ function setupCanvas(id,build,camPos,target){
  const camera=new THREE.PerspectiveCamera(38,host.clientWidth/host.clientHeight,.1,100);camera.position.set(...camPos);camera.lookAt(...target);
  const group=new THREE.Group();scene.add(group);const object=build(group);
  const snow=makeSnow(scene,isMobile?190:330,13);
- const state={renderer,scene,camera,group,object,snow,host,canvas,active:false,clock:0};worlds.set(id,state);renderers.push(state);
+ const state={renderer,scene,camera,group,object,snow,host,canvas,active:false,clock:0};worlds.set(id==='s3-roses'?'s3':id,state);renderers.push(state);
  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
  new ResizeObserver(resize).observe(host);
  return state;
@@ -531,7 +531,7 @@ if(forestCanvas){
  new ResizeObserver(()=>{const w=forestCanvas.clientWidth,h=forestCanvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}}).observe(forestCanvas);
 }
 setupCanvas('s2',g=>envelopeModel(g),[0,1.5,10],[0,0,0]);
-setupCanvas('s3',g=>bouquetModel(g),[-1.2,.7,9],[0,.2,0]);
+setupCanvas('s3-roses',g=>bouquetModel(g),[0,.5,6.8],[0,.15,0]);
 setupCanvas('s4',g=>giftModel(g),[0,1.1,9],[0,0,0]);
 setupCanvas('s5',g=>giftModel(g,true),[0,1.2,10],[0,0,0]);
 setupCanvas('s6',g=>finalModel(g),[0,5.5,17],[0,1.8,-1]);
