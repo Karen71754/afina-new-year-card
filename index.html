@@ -951,7 +951,77 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 .scene{position:fixed!important;inset:0!important}
 .scene.active{z-index:2!important}
 .scene:not(.active){z-index:0!important}
-\n</style>
+\n
+/* Viewport lock: each postcard screen is fully visible immediately after navigation */
+html,body{
+  width:100%!important;height:100%!important;min-height:0!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
+}
+.scene{
+  position:fixed!important;inset:0!important;width:100%!important;
+  height:100vh!important;height:100dvh!important;min-height:0!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
+}
+.scene-inner{max-height:100%;min-height:0!important}
+#s2 .scene-inner{
+  height:100%!important;min-height:0!important;
+  padding:clamp(12px,3vh,30px) 18px!important;
+  gap:clamp(10px,2vh,20px)!important;
+  justify-content:center!important;
+}
+#s2 .photo-envelope{
+  height:clamp(170px,34vh,300px)!important;
+  max-height:38vh!important;margin:4px auto!important;
+}
+#s3 .scene-inner{
+  height:100%!important;max-height:100%!important;
+  justify-content:center!important;padding:8px 0!important;
+  gap:clamp(8px,1.5vh,16px)!important;
+}
+#s3 .letter{
+  min-height:0!important;height:min(70vh,680px)!important;
+  max-height:70vh!important;
+}
+#s3 .scene-inner>.btn{flex:0 0 auto!important}
+@media(max-width:700px){
+  #s2 .scene-inner{
+    padding:12px 14px!important;gap:clamp(8px,1.5vh,14px)!important;
+  }
+  #s2 .scene-inner h2{font-size:clamp(30px,8vw,42px)!important}
+  #s2 .photo-envelope{
+    width:min(88vw,430px)!important;
+    height:clamp(150px,27vh,225px)!important;
+    max-height:27vh!important;margin:2px auto!important;
+  }
+  #s2 .hint{font-size:clamp(14px,3.8vw,16px)!important}
+  #s3 .scene-inner{padding:4px 0!important;gap:8px!important}
+  #s3 .letter{
+    height:min(72vh,650px)!important;max-height:72vh!important;
+    grid-template-rows:clamp(105px,17vh,155px) minmax(0,1fr)!important;
+  }
+  #s3 .letter-copy{
+    padding:clamp(12px,2.1vh,20px) clamp(17px,5vw,24px)!important;
+    overflow:hidden!important;
+  }
+  #s3 .letter-copy h2{
+    font-size:clamp(38px,10vw,52px)!important;
+    margin-bottom:clamp(6px,1vh,12px)!important;
+  }
+  #s3 #letterText{font-size:clamp(14px,3.8vw,17px)!important;line-height:1.35!important}
+  #s3 #letterText p{margin-bottom:clamp(5px,.9vh,9px)!important}
+  #s3 #letterText .letter-greeting{font-size:clamp(16px,4.2vw,19px)!important;margin-bottom:8px!important}
+  #s3 #letterText .signature{font-size:16px!important;margin-top:8px!important}
+  #s3 .scene-inner>.btn{min-height:42px!important;padding:10px 26px!important}
+}
+@media(max-height:700px){
+  #s2 .scene-inner{gap:8px!important;padding:8px 14px!important}
+  #s2 .photo-envelope{height:24vh!important;max-height:24vh!important}
+  #s3 .letter{height:68vh!important;max-height:68vh!important}
+  #s3 .letter-copy{padding:10px 16px!important}
+  #s3 #letterText{font-size:14px!important;line-height:1.28!important}
+}
+
+</style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
@@ -1005,7 +1075,7 @@ body.webgl-ready #s6 .final-snow-heart{display:none}
 
 <script>
 const snow=document.getElementById('snow');for(let i=0;i<75;i++){const f=document.createElement('i');f.className='flake';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=.25+Math.random()*.7;f.style.width=f.style.height=(2+Math.random()*4)+'px';snow.appendChild(f)}
-function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));const next=document.getElementById('s'+n);next.classList.add('active');document.querySelectorAll('.scene').forEach(s=>{s.scrollTop=0});window.scrollTo(0,0);}
 const musicToggle=document.getElementById('musicToggle'),musicStatus=document.getElementById('musicStatus');
 let musicContext=null,musicMaster=null,musicTimer=null,musicStep=0,musicOn=false;
 const musicChords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
