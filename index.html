@@ -1682,6 +1682,11 @@ body>section.scene.active{
 </head>
 <body>
 <div class="snow" id="snow"></div>
+
+<audio id="afinaMusic" preload="auto" autoplay loop playsinline>
+  <source src="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jingle%20Bells%203.mp3" type="audio/mpeg">
+</audio>
+
 <section class="scene hero active" id="s1">
   <div class="sky"><div class="moon"></div></div>
   <div class="hero-layout">
@@ -1724,6 +1729,7 @@ body>section.scene.active{
     <p>Пусть этот год будет самым счастливым — вместе с тобой. ♡</p>
     <div class="final-heart">♥</div>
     <div class="hint">Навсегда вместе · Карен</div>
+    <div class="music-credit"><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100187" target="_blank" rel="noopener">Jingle Bells — Kevin MacLeod</a> · CC BY 3.0</div>
   </div>
 </section>
 
@@ -1740,6 +1746,31 @@ function openGift(){
  
  setTimeout(()=>go(5),950);
 }
+
+
+/* Automatic background music. Browsers may defer audible autoplay until the first user gesture. */
+(function(){
+ const audio=document.getElementById('afinaMusic');
+ if(!audio)return;
+ audio.volume=0.42;
+ audio.loop=true;
+ let started=false;
+ const start=()=>{
+  if(started)return;
+  audio.volume=0.42;
+  const p=audio.play();
+  if(p&&typeof p.then==='function'){
+   p.then(()=>{started=true;}).catch(()=>{});
+  }else{started=true;}
+ };
+ start();
+ ['pointerdown','touchstart','keydown','click'].forEach(type=>{
+  window.addEventListener(type,start,{once:true,passive:true,capture:true});
+ });
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&!started)start();
+ });
+})();
 
 </script>
 
